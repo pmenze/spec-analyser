@@ -1,0 +1,2274 @@
+### Seite: https://simplifier.net/guide/digitalepatientenrechnung-implementierungsleitfaden/Startseite?version=1.0.6
+
+Startseite
+Zum Projekt auf Simplifier
+Zusammenfassung
+Der vorliegende Implementierungsleitfaden beschreibt die technischen Schnittstellen der TI-Anwendung "Digitale Patientenrechnung (DiPag)". Auf dieser Basis soll die Abrechnung medizinischer oder sonstiger Leistungen, die nicht dem Sachleistungsprinzip unterliegen, standardisiert zwischen Leistungserbringern, Patienten/
+versicherten Personen und KostentrÃ¤gern ermÃ¶glicht werden.
+Weitere Informationen siehe
+Â§359a SGB V
+.
+Status
+Version: 1.0.5
+Realm: Deutschland
+Reifegrad: STU
+Datum: 26.03.2026
+Herausgeber
+gematik GmbH
+Impressum
+Ansprechpartner
+Frank Weber
+Peter Menze
+Weitere Links
+GitHub Projekt
+Feature-Dokument Digitale Patientenrechnung
+
+---
+
+### Seite: https://simplifier.net/guide/digitalepatientenrechnung-implementierungsleitfaden/Startseite/Über-diese-Spezifikation/Zweckbestimmung?version=1.0.6
+
+Zweckbestimmung
+Die vorliegende Spezifikation richtet sich an verschiedene Zielgruppen, die unterschiedliche Teilbereiche des Digitale Patientenrechnung Prozesses implementieren. Eine vollstÃ¤ndige Prozessbeschreibung findet sich im Feature-Dokument "Digitale Patientenrechnung", Abschnitt 1.1 Zielsetzung, "E2E-SOLL-Prozess âAbrechnung und Erstattung von
+Leistungen, die nicht dem Sachleistungsprinzip unterliegen".
+Der Implementierungsleitfaden ist relevant fÃ¼r:
+Hersteller von PrimÃ¤rsystemen der Leistungserbringer, fÃ¼r die Ãbermittlung von Digitalen Patientenrechnungen an den TI-Fachdienst
+Hersteller von PrimÃ¤rsystemen der Abrechnungsdienstleister, fÃ¼r die Ãbermittlung von Digitalen Patientenrechnungen an den TI-Fachdienst
+Hersteller von Frontends der Versicherten, fÃ¼r den Abruf von Digitalen Patientenrechnungen aus dem TI-Fachdienst und die Ãbermittlung an KostentrÃ¤ger
+Hersteller des TI-Fachdienst "Digitale Patientenrechnung" fÃ¼r die Validierung von Digitalen Patientenrechnungen, dem Empfangen von Digitalen Patientenrechnungen, sowie dem Bereitstellen von Digitalen Patientenrechnungen
+Im Implementierungsleitfaden wird zu Beginn der Dokumentation einer API aufgefÃ¼hrt, fÃ¼r welche Hersteller die jeweilige Schnittstelle relevant ist.
+FÃ¼r eine detailierte Beschreibung der Akteure siehe Abschnitt "1.7.1 Rollen und Nutzergruppen" des Feature-Dokuments "Digitale Patientenrechnung".
+
+---
+
+### Seite: https://simplifier.net/guide/digitalepatientenrechnung-implementierungsleitfaden/Startseite/Über-diese-Spezifikation/Use-Cases?version=1.0.6
+
+Use Cases
+Innerhalb des Feature-Dokumentes "Digitale Patientenrechnung" werden Epics und User Stories verwendet um individuelle Interaktionen, die Akteure im Digitale Patientenrechnung Prozess durchfÃ¼hren kÃ¶nnen, zu beschreiben.
+FÃ¼r Hersteller von PrimÃ¤rsystemen der Leistungserbringer oder Abrechnungsdienstleister werden Schnittstellen bereitgestellt fÃ¼r die  User Stories zu den Prozessteilen:
+Ãbermittlung von Rechnungen durch Rechnungsersteller
+Wahl des RechnungsempfÃ¤ngers
+PrÃ¼fung und Umgang mit Fehlern
+FÃ¼r Hersteller von Frontends der Versicherten werden Schnittstellen bereitgestellt fÃ¼r die  User Stories zu den Prozessteilen:
+Empfang und Verwaltung von Rechnungen durch RechnungsempfÃ¤nger
+Einreichung von Rechnungen
+Einrichtung und Verwaltung von Nutzerkonten
+FÃ¼r Hersteller von IT-Systemen fÃ¼r KostentraÃ¤ger werden Schnittstellen bereitgestellt fÃ¼r die  User Stories zu den Prozessteilen:
+Einreichung von Rechnungen
+Verwaltung von Nutzerkonten
+FÃ¼r Hersteller des TI-Fachdienst "Digitale Patientenrechnung" sind alle oben genannten Epics relevant.
+FÃ¼r eine detailierte Beschreibung der Epics und User Stories siehe Abschnitt "2 Epics und User Stories" des Feature-Dokuments "Digitale Patientenrechnung".
+
+---
+
+### Seite: https://simplifier.net/guide/digitalepatientenrechnung-implementierungsleitfaden/Startseite/Über-diese-Spezifikation/Akteure-und-Interaktionen?version=1.0.6
+
+Akteure und Interaktionen
+Auf technischer Ebene stellt der Fachdienst "Digitale Patientenrechnung" einer Reihe von Endpunkten zur VerfÃ¼gung, welche innerhalb des Implementierungsleitfandens als "FHIR Custom Operations" basierend auf
+"Extended Operations on the RESTful API"
+oder als Standard-REST-Interaktion basierend auf der
+FHIR-Kernspezifikation
+beschrieben werden. Registrierte Clients kÃ¶nnen diese Operations nach erfolgreicher Autorisierung und Authentifizierung Ã¼ber das freie Internet oder die Telematik-Infrastruktur aufgerufen werden (je nach Client). Weitere Hinweise siehe Abschnitt "3 Einordnung in die Telematikinfrastruktur" des Feature-Dokuments "Digitale Patientenrechnung".
+In Kombination kÃ¶nnen die APIs verwendet werden um die Use Cases, beschrieben in Abschnitt
+Use Cases
+, umzusetzen.
+Es ist zu beachten, dass nicht jede User Story oder jedes Epic des Feature-Dokumentes "Digitale Patientenrechnung" durch eine entsprechende FHIR-basierte API umgesetzt wird. Teile des Prozesses, inbesondere FunktionalitÃ¤t rund um die Verwaltung von Berechtigungen, basieren auf anderen technischen Standards und sind somit nicht im Scope des Implementierungsleitfadens.
+Akteure
+Folgende AbkÃ¼rzungen werden fÃ¼r die Akteure innerhalb der Beschreibungen der API-Interaktionen verwendet:
+RE-PS = PrimÃ¤rsystem in der Versorgung oder des Abrechnungsdienstleisters, z.B. KIS, PVS
+DiPag FdV = Frontend des Versicherten, webbasiert oder App
+ITSys-KTR = IT-System des KostentrÃ¤gers
+FD = Fachdienst Digitale Patientenrechnung
+ePA = Elektronische Patientenakte des Versicherten
+Rollen im Kontext der DiPag-API
+Im Kontext der APIs zur Verwaltung der Digitalenn Patientenrechnungen kÃ¶nnen unterschiedliche Akteure die entsprechenden APIs aufrufen. Jeder Akteur, welche eine API aufrufen kann, wird nachfolgend vereinfachend als "Client" bezeichnet (gilt fÃ¼r LE-PS, FdV, ITSys-KTR).
+Die Rolle des Servers Ã¼bernimmt stets der Fachdienst "Digitale Patientenrechnung".
+Interaktionen zwischen RE-PS und FD
+Nachfolgend sind alle Interaktionen aufgelistet fÃ¼r die eine FHIR-API durch den FD zur VergÃ¼gung gestellt werden MUSS.
+Use Case AF_10138 - Abruf von Rechnungen (RechnungsempfÃ¤nger)
+Siehe Abschnitt "6.2.3 Ermittlung des RechnungsempfÃ¤ngers" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R5: Abruf von Rechnungen (RechnungsempfÃ¤nger)
+.
+Use Case AF_10136 - Rechnung mit Dokumenten validieren und versenden
+Siehe Abschnitt "6.2.4 Validierung und Versand von Rechnungen und Dokumenten" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R1: Rechnung mit Dokumenten validieren und versenden
+.
+Use Case AF_10136 - Rechnung mit Dokumenten validieren und versenden (Bulk)
+Siehe Abschnitt "6.2.4 Validierung und Versand von Rechnungen und Dokumenten" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R2: Rechnung validieren/einreichen (Bulk)
+.
+Use Case AF_10271 - Abfrage von angereicherten PDF/A per Token (Rechnungsersteller)
+Siehe Abschnitt "6.2.4 Validierung und Versand von Rechnungen und Dokumenten" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R3: Abfrage von angereicherten PDF/A per Token (Rechnungsersteller)
+.
+Use Case AF_10271 - Abfrage von angereicherten PDF/A per Token (Rechnungsersteller) (Bulk)
+Siehe Abschnitt "6.2.4 Validierung und Versand von Rechnungen und Dokumenten" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R4: Abfrage von angereicherten PDF/A per Token (Rechnungsersteller) (Bulk)
+.
+Interaktionen zwischen DiPag FdV und FD
+Use Case AF_10262 - Abfrage von Daten zu Rechnungen und Dokumenten per Token (RechnungsempfÃ¤nger)
+Siehe Abschnitt "6.3.1 Abruf von Rechnungen und Dokumenten" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R6: Abfrage von Daten zu Rechnungen und Dokumenten per Token (RechnungsempfÃ¤nger)
+.
+Use Case AF_10262 - Abfrage von Daten zu Rechnungen und Dokumenten per Token (RechnungsempfÃ¤nger)
+Siehe Abschnitt "6.3.1 Abruf von Rechnungen und Dokumenten" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R6: Abfrage von Daten zu Rechnungen und Dokumenten per Token (RechnungsempfÃ¤nger)
+.
+Use Case AF_10245 - Manuelles Ãndern des Bearbeitungsstatus von Rechnungen
+Siehe Abschnitt "6.4 Verwaltung von empfangenen Rechnungen" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R7: Manuelles Ãndern des Bearbeitungsstatus von Rechnungen
+.
+Use Case AF_10160 - Manuelles Markieren von Rechnungen und Dokumenten
+Siehe Abschnitt "6.4 Verwaltung von empfangenen Rechnungen" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R8: Manuelles Markieren von Rechnungen und Dokumenten
+.
+Use Case AF_10245 - LÃ¶schen eines Rechnungsvorganges
+Siehe Abschnitt "6.4 Verwaltung von empfangenen Rechnungen" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R7: Manuelles Ãndern des Bearbeitungsstatus von Rechnungen
+.
+Use Case AF_10203 - Nutzerprotokoll einsehen
+Siehe Abschnitt "6.7 Nutzerprotokolle" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R10: Nutzerprotokoll einsehen
+.
+Interaktionen zwischen ITSys-KTR und FD
+Use Case AF_10180 - Abfrage von Daten zu Rechnungen und Dokumenten per Token (KostentrÃ¤ger)
+Siehe Abschnitt "6.5.2 AnwendungsfÃ¤lle des KostentrÃ¤gers" des Feature-Dokumentes "Digitale Patientenrechnung". Die technische Spezifikation hierzu findet sich unter
+R11: Abfrage von Daten zu Rechnungen und Dokumenten per Token (KostentrÃ¤ger)
+.
+
+---
+
+### Seite: https://simplifier.net/guide/digitalepatientenrechnung-implementierungsleitfaden/Startseite/Über-diese-Spezifikation/Begriffsdefinitionen?version=1.0.6
+
+Begriffsdefinitionen
+SchlÃ¼sselworte
+Anforderungen als Ausdruck normativer Festlegungen werden durch die dem
+RFC2119
+entsprechenden, in GroÃbuchstaben geschriebenen deutschen SchlÃ¼sselworte MUSS, DARF NICHT, SOLL, SOLL NICHT, KANN sowie ihrer Pluralformen gekennzeichnet.
+Bedeutung von Must-Support-Flags
+FÃ¼r die unterschiedlichen Akteure gelten verschiedene Regeln zur Interpretation der "Must-Support"-Felder in den verÃ¶ffentlichten FHIR-Profilen:
+Das RE-PS MUSS alle Elemente die als Must-Support gekennzeichnet sind befÃ¼llen soweit diese Informationen vorhanden sind und an den FD weitergeben kÃ¶nnnen. Das RE-PS MUSS die MÃ¶glichkeit zur Eingabe dieser Informationen vorsehen.
+Das DiPag FDV MUSS alle Elemente die als Must-Support gekennzeichnet sind im Frontend anzeigen und verarbeiten kÃ¶nnen.
+Der FD MUSS alle Elemente die als Must-Support gekennzeichnet sind entgegennehmen, validierenm, verarbeite und an das RE-PS, sowie ITSys-KTR weitergeben kÃ¶nnen.
+Begriffe und AbkÃ¼rzungen
+Siehe Abschnitt "1.7.2 Verwendete Begriffe" des Feature-Dokumentes "Digitale Patientenrechnung".
+
+---
+
+### Seite: https://simplifier.net/guide/digitalepatientenrechnung-implementierungsleitfaden/Startseite/Szenarien/RE-PS-als-Akteur?version=1.0.6
+
+R0: Abfrage des Rechnungsempfängers und dessen Einwilligung zum Rechnungsversand
+R1: Rechnung mit Dokumenten validieren und versenden
+R2: Rechnung validieren/einreichen (Bulk)
+R3: Abfrage von angereicherten PDF/A per Token (Rechnungsersteller)
+R4: Abfrage von angereicherten PDF/A per Token (Rechnungsersteller) (Bulk)
+RE-PS als Akteur
+Folgende Interaktionen kÃ¶nnen durch das RE-PS als Akteur ausgefÃ¼hrt werden, um eine Rechnung zu validieren und in den Digitale Patientenrechnung Fachdienst einzustellen.
+R0: Abfrage des RechnungsempfÃ¤ngers und dessen Einwilligung zum Rechnungsversand
+Die nachfolgende Interaktion ist relevant fÃ¼r den FD als Server, sowie fÃ¼r das RE-PS als Client. Anforderung AF_10132 MUSS durch den FD Ã¼ber die spezifizierte API umgesetzt werden. Die Vorgaben aus "Tabelle 14: Use Case Abfrage des RechnungsempfÃ¤ngers und dessen Einwilligung zum Rechnungsversand" des Feature-Dokumentes MÃSSEN eingehalten werden durch den FD.
+Abfrage des RechnungsempfÃ¤ngers (Behandelter ist RechnungsempfÃ¤nger)
+HTTP-Methode
+GET
+Endpunkt
+/Patient
+Suchparameter
+identifier
+KardinalitÃ¤t: 1..1
+Type: Token
+Hinweis: Hierbei handelt es sich immer um eine KVNR, das System
+http://fhir.de/sid/gkv/kvid-10
+MUSS durch den FD ergÃ¤nzt werden, falls der Client dies nicht mitliefert.
+Suchparameter
+birthdate
+KardinalitÃ¤t: 1..1
+Type: date
+Das Geburtsdatum MUSS taggenau Ã¼bergeben werden. Such-Modifier, wie z.B. 'le', 'ge' sind in diesem Kontext nicht vorgesehen.
+User-Kontext
+Telematik-ID
+KardinalitÃ¤t: 1..1
+Hinweis: Die Telematik-ID ist aus dem Claim
+idNummer
+des mitzusendenen Access-Token zu extrahieren.
+API-Zustand
+HTTP-Status-Code
+Erfolgsfall
+200 - OK
+Weitere Parameter in HTTP-Anfrage enthalten
+400 - Bad Request
+Syntax fÃ¼r FHIR-Suchanfrage ist nicht korrekt oder KardinalitÃ¤ten werden nicht eingehalten
+400 - Bad Request
+KVNR ist syntaktisch nicht korrekt
+400 - Bad Request
+Kein valides Access-Token wird mitgesendet
+401 - Unauthorized
+Autorisierter Benutzer verfÃ¼gt Ã¼ber keine ausreichende Berechtigung die Interaktion auszufÃ¼hren
+403 - Forbidden
+RechnungsempfÃ¤nger hat dem Rechnungsversand durch diesen Rechnungsersteller widersprochen
+404 - Not Found
+. In diesem Fall: OperationOutcome mit Hinweis, dass Einwilligung nicht vorliegt oder Benutzer nicht vorhanden ist.
+Mehr als ein Postfach unter Angabe der Suchparameter gefunden.
+404 - Not Found
+. Dies stellt einen internen Fehler bei der Verwaltung der PostfÃ¤cher dar.
+RechnungsempfÃ¤nger verfÃ¼gt Ã¼ber kein Konto
+404 - Not Found
+. In diesem Fall: OperationOutcome mit Hinweis, dass Einwilligung nicht vorliegt oder Benutzer nicht vorhanden ist
+Plausibilisierung zwischen Geburtsdatum und KVNR schlÃ¤gt fehl
+404 - Not Found
+Andere HTTP-Methode wird verwendet
+405 - Method Not Allowed
+Optional als Batch
+Um mehrere Abfragen zeitgleich durchzufÃ¼hren, kann auf die batch FunktionalitÃ¤t in der
+FHIR Core Spec
+zurÃ¼ckgegriffen werden.
+Beispiel:
+{
+  "resourceType": "Bundle",
+  "id": "bundle-request",
+  "type": "batch",
+  "entry": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "/Patient?identifier=A000000000&birthdate=1970-01-01"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/Patient?identifier=A000000010&birthdate=1970-01-02"
+      }
+    }
+  ]
+}
+Beispiele
+HTTP GET [fachdienst-endpunkt]/Patient?identifier=A000000000&birthdate=1970-01-01
+Antwort des Endpunktes im Erfolgsfall:
+HTTP 200 OK
+mit Body:
+DocumentReference
+XML
+JSON
+Link
+Bundle
+id :
+PatientenBundle
+type :
+searchset
+total :
+1
+link
+relation :
+self
+url :
+https://example.com/fhir/Patient?name=Mustermann
+entry
+fullUrl :
+https://example.com/fhir/Patient/PatientVater
+resource
+id :
+PatientVater
+identifier
+type
+coding
+system :
+http://fhir.de/CodeSystem/identifier-type-de-basis
+code :
+KVZ10
+system :
+http://fhir.de/sid/gkv/kvid-10
+value :
+A000000000
+active :
+True
+name
+family :
+Mustermann
+given :
+Manfred
+gender :
+male
+birthDate :
+1970-01-01
+search
+mode :
+match
+<
+Bundle
+xmlns
+=
+"
+http://hl7.org/fhir
+"
+>
+<
+id
+value
+=
+"
+PatientenBundle
+"
+/>
+<
+type
+value
+=
+"
+searchset
+"
+/>
+<
+total
+value
+=
+"
+1
+"
+/>
+<
+link
+>
+<
+relation
+value
+=
+"
+self
+"
+/>
+<
+url
+value
+=
+"
+https://example.com/fhir/Patient?name=Mustermann
+"
+/>
+</
+link
+>
+<
+entry
+>
+<
+fullUrl
+value
+=
+"
+https://example.com/fhir/Patient/PatientVater
+"
+/>
+<
+resource
+>
+<
+Patient
+>
+<
+id
+value
+=
+"
+PatientVater
+"
+/>
+<
+identifier
+>
+<
+type
+>
+<
+coding
+>
+<
+system
+value
+=
+"
+http://fhir.de/CodeSystem/identifier-type-de-basis
+"
+/>
+<
+code
+value
+=
+"
+KVZ10
+"
+/>
+</
+coding
+>
+</
+type
+>
+<
+system
+value
+=
+"
+http://fhir.de/sid/gkv/kvid-10
+"
+/>
+<
+value
+value
+=
+"
+A000000000
+"
+/>
+</
+identifier
+>
+<
+active
+value
+=
+"
+true
+"
+/>
+<
+name
+>
+<
+family
+value
+=
+"
+Mustermann
+"
+/>
+<
+given
+value
+=
+"
+Manfred
+"
+/>
+</
+name
+>
+<
+gender
+value
+=
+"
+male
+"
+/>
+<
+birthDate
+value
+=
+"
+1970-01-01
+"
+/>
+</
+Patient
+>
+</
+resource
+>
+<
+search
+>
+<
+mode
+value
+=
+"
+match
+"
+/>
+</
+search
+>
+</
+entry
+>
+</
+Bundle
+>
+{
+"
+resourceType
+"
+:
+"
+Bundle
+"
+,
+"
+id
+"
+:
+"
+PatientenBundle
+"
+,
+"
+type
+"
+:
+"
+searchset
+"
+,
+"
+total
+"
+:
+1
+,
+"
+link
+"
+:
+[
+{
+"
+relation
+"
+:
+"
+self
+"
+,
+"
+url
+"
+:
+"
+https://example.com/fhir/Patient?name=Mustermann
+"
+}
+]
+,
+"
+entry
+"
+:
+[
+{
+"
+fullUrl
+"
+:
+"
+https://example.com/fhir/Patient/PatientVater
+"
+,
+"
+resource
+"
+:
+{
+"
+resourceType
+"
+:
+"
+Patient
+"
+,
+"
+id
+"
+:
+"
+PatientVater
+"
+,
+"
+identifier
+"
+:
+[
+{
+"
+type
+"
+:
+{
+"
+coding
+"
+:
+[
+{
+"
+system
+"
+:
+"
+http://fhir.de/CodeSystem/identifier-type-de-basis
+"
+,
+"
+code
+"
+:
+"
+KVZ10
+"
+}
+]
+}
+,
+"
+system
+"
+:
+"
+http://fhir.de/sid/gkv/kvid-10
+"
+,
+"
+value
+"
+:
+"
+A000000000
+"
+}
+]
+,
+"
+active
+"
+:
+true
+,
+"
+name
+"
+:
+[
+{
+"
+family
+"
+:
+"
+Mustermann
+"
+,
+"
+given
+"
+:
+[
+"
+Manfred
+"
+]
+}
+]
+,
+"
+gender
+"
+:
+"
+male
+"
+,
+"
+birthDate
+"
+:
+"
+1970-01-01
+"
+}
+,
+"
+search
+"
+:
+{
+"
+mode
+"
+:
+"
+match
+"
+}
+}
+]
+}
+PatientenBundle
+Es MUSS durch den FD sichergestellt werden, dass die zurÃ¼ckgegebene Patient-Ressourcen eine stabile id besitzten.
+Die zurÃ¼ckgegebene Patient-Ressource MUSS valide gegen das Profil
+DiPagPatient
+sein.
+Canonical
+Status
+Version
+Basis
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-patient
+active
+1.0.6
+http://hl7.org/fhir/StructureDefinition/Patient
+diff
+hybrid
+snap
+show common
+DiPagPatient
+(
+Patient
+)
+C
+Patient
+There are no (further) constraints on this element
+Element id
+Patient
+Short description
+Information about an individual or animal receiving health care services
+Alternate names
+SubjectOfCare Client Resident
+Definition
+Demographics and other administrative information about an individual or animal receiving care or other health-related services.
+Data type
+Patient
+Constraints
+dom-2:
+If the resource is contained in another resource, it SHALL NOT contain nested Resources
+contained.contained.empty()
+dom-4:
+If a resource is contained in another resource, it SHALL NOT have a meta.versionId or a meta.lastUpdated
+contained.meta.versionId.empty() and contained.meta.lastUpdated.empty()
+dom-3:
+If the resource is contained in another resource, it SHALL be referred to from elsewhere in the resource or SHALL refer to the containing resource
+contained.where((('#'+id in (%resource.descendants().reference | %resource.descendants().as(canonical) | %resource.descendants().as(uri) | %resource.descendants().as(url))) or descendants().where(reference = '#').exists() or descendants().where(as(canonical) = '#').exists() or descendants().where(as(canonical) = '#').exists()).not()).trace('unmatched', id).empty()
+dom-6:
+A resource should have narrative for robust management
+text.`div`.exists()
+dom-5:
+If a resource is contained in another resource, it SHALL NOT have a security label
+contained.meta.security.empty()
+Mappings
+rim:
+Entity. Role, or Act
+rim:
+Patient[classCode=PAT]
+cda:
+ClinicalDocument.recordTarget.patientRole
+id
+Î£
+0
+..
+1
+string
+There are no (further) constraints on this element
+Element id
+Patient.id
+Short description
+Logical id of this artifact
+Definition
+The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.
+Comments
+The only time that a resource does not have an id is when it is be
+[... gekürzt ...]
+
+---
+
+### Seite: https://simplifier.net/guide/digitalepatientenrechnung-implementierungsleitfaden/Startseite/Szenarien/DiPag-FdV-als-Akteur?version=1.0.6
+
+R5: Abruf von Rechnungen (Rechnungsempfänger)
+R6: Abfrage von Daten zu Rechnungen und Dokumenten per Token (Rechnungsempfänger)
+R7: Manuelles Ändern des Bearbeitungsstatus von Rechnungen
+R8: Manuelles Markieren von Rechnungen und Dokumenten
+R9: Löschen eines Rechnungsvorganges
+R10: Nutzerprotokoll einsehen
+DiPag FdV als Akteur
+R5: Abruf von Rechnungen (RechnungsempfÃ¤nger)
+Die nachfolgende Interaktion ist relevant fÃ¼r den FD als Server, sowie fÃ¼r das DiPag FdV als Client. Anwendungsfall AF_10138 MUSS durch den FD Ã¼ber die spezifizierte API umgesetzt werden. Die Vorgaben aus "Tabelle 18: Use Case Abruf von Rechnungen (RechnungsempfÃ¤nger)" des Feature-Dokumentes MÃSSEN eingehalten werden durch den FD.
+HTTP-Methode
+GET
+Endpunkt
+/DocumentReference
+Suchparameter
+_tag
+KardinalitÃ¤t: 0..1
+Rechnungsstatus
+Type: token
+Der FD MUSS den Modifier
+:not
+unterstÃ¼tzen.
+Suchparameter
+subject-display
+KardinalitÃ¤t: 0..1
+Name RechnungsempfÃ¤nger/Behandelte Person
+Type: string
+Suchparameter
+author-display
+KardinalitÃ¤t: 0..1
+Name des Leistungserbringer
+Type: string
+Suchparameter
+type
+KardinalitÃ¤t: 0..1
+Dokumententyp (z.B. Rechnung)
+Type: token
+Der FD MUSS den Modifier
+:not
+unterstÃ¼tzen.
+Suchparameter
+dipag-markierung
+KardinalitÃ¤t: 0..1
+Manuelle Markierungen
+Type: token
+Suchresultatparameter
+_sort
+Als Sortierkriterien kÃ¶nnen die oben genannten Suchparameter inkl. Custom SearchParameter verwendet werden fÃ¼r die Inhalte die als Sortierkriterien in Tabelle 18: Use Case Abruf von Rechnungen (RechnungsempfÃ¤nger) - Feature-Dokument Digitale Patientenrechnung genannt sind
+Suchresultatparameter
+_count
+Durch den Client gewÃ¼nschte Page-Size, der FD KANN Vorgaben fÃ¼r die Maximale Page-Size definieren
+User-Kontext
+KVNR
+KardinalitÃ¤t: 1..1
+Hinweis: Die KVNR ist aus dem Claim
+urn:telematik:claims:id
+des mitzusendenen Access-Token zu extrahieren.
+API-Zustand
+HTTP-Status-Code
+Erfolgsfall
+200 - OK
+Weitere Parameter in HTTP-Anfrage enthalten
+400 - Bad Request
+Syntax fÃ¼r Parameter ist nicht korrekt oder KardinalitÃ¤ten werden nicht eingehalten
+400 - Bad Request
+Kein valides Access-Token wird mitgesendet
+401 - Unauthorized
+Autorisierter Benutzer verfÃ¼gt Ã¼ber keine ausreichende Berechtigung die Interaktion auszufÃ¼hren
+403 - Forbidden
+Andere HTTP-Methode wird verwendet
+405 - Method Not Allowed
+Als Antwort MUSS der FD ein
+FHIR-SearchSet-Bundle
+zurÃ¼ckliefern, welches eingegrenzt ist auf die, durch den Client Ã¼bermittelten Suchparameter.
+Beispiele
+Suche anhand der Art des Dokumentes (nur Rechnungen):
+HTTP GET [fachdienst-endpunkt]/DocumentReference?type=ABRE
+und/oder anhand des Status
+HTTP GET [fachdienst-endpunkt]/DocumentReference?_tag=offen
+
+HTTP GET [fachdienst-endpunkt]/DocumentReference?_tag:not=papierkorb
+Antwort des Endpunktes im Erfolgsfall:
+HTTP 200 OK
+mit Body:
+Parameter-Input
+XML
+JSON
+Link
+Bundle
+id :
+ExampleR5Bundle
+type :
+searchset
+total :
+1
+link
+relation :
+self
+url :
+https://example.com/fhir/DocumentReference?type=AM010106
+entry
+fullUrl :
+https://example.com/fhir/DocumentReference/ExampleR5DocumentReference
+resource
+id :
+ExampleR5DocumentReference
+meta
+profile :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-dokumentenmetadaten-intern
+tag
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsstatus-cs
+code :
+offen
+display :
+Offen
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-rechnungsdatum
+value :
+2023-09-28T13:00:00.123+02:00
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-zahlungszieldatum
+value :
+2023-10-28T13:00:00.123+02:00
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-gesamtbetrag
+value
+value :
+16.2
+currency :
+EUR
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-signature
+value
+type
+system :
+urn:iso-astm:E1762-95:2013
+code :
+1.2.840.10065.1.12.1.13
+when :
+2026-02-11T10:00:00+01:00
+who
+identifier
+system :
+urn:ietf:rfc:3986
+value :
+urn:oid:1.2.276.0.76.4.323
+data :
+ZXlKaGJHY2lPaUpJVXpJMU5pSXNJbXRwWkNJNkltVjRZVzUwSW4wLi4u
+identifier
+system :
+http://example.com/fhir/identifiers
+value :
+123456789
+status :
+current
+type
+coding
+system :
+http://dvmd.de/fhir/CodeSystem/kdl
+code :
+AM010106
+display :
+Rechnung ambulante/stationäre Behandlung
+subject
+display :
+Max Mustermann
+author
+identifier
+system :
+https://gematik.de/fhir/sid/telematik-id
+value :
+987654321
+display :
+Dr. Hausarzt
+description :
+Laborbefund vom 28.9.2023
+content
+attachment
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-signature
+value
+type
+system :
+urn:iso-astm:E1762-95:2013
+code :
+1.2.840.10065.1.12.1.13
+when :
+2026-02-11T10:00:00+01:00
+who
+identifier
+system :
+urn:ietf:rfc:3986
+value :
+urn:oid:1.2.276.0.76.4.323
+data :
+SGFzaE9yaWdpbmFsUkVjaG51bmdQREZBc2lnbmVkQnlGRDIwMjYwMjEx
+contentType :
+application/pdf
+url :
+[FD-endpunkt]/Binary/id-der-originalen-Rechnung
+format
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-attachment-format-cs
+code :
+originaleRechnung
+content
+attachment
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-signature
+value
+type
+system :
+urn:iso-astm:E1762-95:2013
+code :
+1.2.840.10065.1.12.1.13
+when :
+2026-02-11T10:00:00+01:00
+who
+identifier
+system :
+urn:ietf:rfc:3986
+value :
+urn:oid:1.2.276.0.76.4.323
+data :
+SGFzaEFuZ2VyZWljaGVydGVzUERGc2lnbmVkQnlGRDIwMjYwMjExQVA=
+contentType :
+application/pdf
+url :
+[FD-endpunkt]/Binary/id-des-angereicherten-PDFs
+format
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-attachment-format-cs
+code :
+angereichertesPDF
+content
+attachment
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-signature
+value
+type
+system :
+urn:iso-astm:E1762-95:2013
+code :
+1.2.840.10065.1.12.1.13
+when :
+2026-02-11T10:00:00+01:00
+who
+identifier
+system :
+urn:ietf:rfc:3986
+value :
+urn:oid:1.2.276.0.76.4.323
+data :
+U3RydWt0dXJpZXJ0ZXJJbmhhbHRTaWduYXR1ckZEMjAyNjAyMTFmamg=
+contentType :
+application/fhir+json
+url :
+[FD-endpunkt]/Binary/id-des-strukturierten-Rechnungsinhalts
+format
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-attachment-format-cs
+code :
+rechnungsinhalt
+context
+related
+reference :
+Patient/BeispielPatient3-FD
+related
+reference :
+DocumentReference/ExampleR5DocumentReferenceSonstigesDokument
+search
+mode :
+match
+<
+Bundle
+xmlns
+=
+"
+http://hl7.org/fhir
+"
+>
+<
+id
+value
+=
+"
+ExampleR5Bundle
+"
+/>
+<
+type
+value
+=
+"
+searchset
+"
+/>
+<
+total
+value
+=
+"
+1
+"
+/>
+<
+link
+>
+<
+relation
+value
+=
+"
+self
+"
+/>
+<
+url
+value
+=
+"
+https://example.com/fhir/DocumentReference?type=AM010106
+"
+/>
+</
+link
+>
+<
+entry
+>
+<
+fullUrl
+value
+=
+"
+https://example.com/fhir/DocumentReference/ExampleR5DocumentReference
+"
+/>
+<
+resource
+>
+<
+DocumentReference
+>
+<
+id
+value
+=
+"
+ExampleR5DocumentReference
+"
+/>
+<
+meta
+>
+<
+profile
+value
+=
+"
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-dokumentenmetadaten-intern
+"
+/>
+<
+tag
+>
+<
+system
+value
+=
+"
+https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsstatus-cs
+"
+/>
+<
+code
+value
+=
+"
+offen
+"
+/>
+<
+display
+value
+=
+"
+Offen
+"
+/>
+</
+tag
+>
+</
+meta
+>
+<
+extension
+url
+=
+"
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-rechnungsdatum
+"
+>
+<
+valueDateTime
+value
+=
+"
+2023-09-28T13:00:00.123+02:00
+"
+/>
+</
+extension
+>
+<
+extension
+url
+=
+"
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-zahlungszieldatum
+"
+>
+<
+valueDateTime
+value
+=
+"
+2023-10-28T13:00:00.123+02:00
+"
+/>
+</
+extension
+>
+<
+extension
+url
+=
+"
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-gesamtbetrag
+"
+>
+<
+valueMoney
+>
+<
+value
+value
+=
+"
+16.2
+"
+/>
+<
+currency
+value
+=
+"
+EUR
+"
+/>
+</
+valueMoney
+>
+</
+extension
+>
+<
+extension
+url
+=
+"
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-signature
+"
+>
+<
+valueSignature
+>
+<
+type
+>
+<
+system
+value
+=
+"
+urn:iso-astm:E1762-95:2013
+"
+/>
+<
+code
+value
+=
+"
+1.2.840.10065.1.12.1.13
+"
+/>
+</
+type
+>
+<
+when
+value
+=
+"
+2026-02-11T10:00:00+01:00
+"
+/>
+<
+who
+>
+<
+identifier
+>
+<
+system
+value
+=
+"
+urn:ietf:rfc:3986
+"
+/>
+<
+value
+value
+=
+"
+urn
+[... gekürzt ...]
+
+---
+
+### Seite: https://simplifier.net/guide/digitalepatientenrechnung-implementierungsleitfaden/Startseite/Szenarien/ITSys-KTR-als-Akteur?version=1.0.6
+
+R11: Abfrage von Daten zu Rechnungen und Dokumenten per Token (Kostenträger)
+ITSys-KTR als Akteur
+R11: Abfrage von Daten zu Rechnungen und Dokumenten per Token (KostentrÃ¤ger)
+Die nachfolgende Interaktion ist relevant fÃ¼r den FD als Server, sowie fÃ¼r das ITSys-KTR als Client. Anwendungsfall AF_10180 MUSS durch den FD Ã¼ber die spezifizierte API umgesetzt werden. Die Vorgaben aus "Tabelle 29: Use Case Abfrage von Daten zu Rechnungen und Dokumenten per Token (KostentrÃ¤ger)" des Feature-Dokumentes MÃSSEN eingehalten werden durch den FD.
+HTTP-Methode
+POST
+Endpunkt
+/DocumentReference/$retrieve
+Die Input- und Output-Parameter werden durch die OperationDefinition
+https://gematik.de/fhir/dipag/OperationDefinition/Retrieve
+beschrieben.
+Invocations
+URL: [base]/DocumentReference/$retrieve
+This operation does NOT change content
+Parameters (In)
+Name
+Cardinality
+Type
+Documentation
+token
+1..1
+string
+Dokumenttoken zur Identifikation des Dokuments, welches abgerufen werden soll. Im Default wird nur die DocumentReference Ressource zurÃ¼ckgegeben. Durch die Angabe weiterer Parameter kÃ¶nnen zusÃ¤tzlich das angereicherte PDF (bzw. der Anhang), die strukturierten Rechnungsinhalte und/oder die originale Rechnung mit Signatur zurÃ¼ckgegeben werden.
+pdf
+0..1
+boolean
+Angabe, ob das angereicherte Rechnungsdokument oder der Anhang als PDF im Output enthalten sein soll. Default: false
+strukturierterRechnungsinhalt
+0..1
+boolean
+Angabe, ob die strukturierten Rechnungsinhalte neben dem angereicherten Rechnungsdokument als zusÃ¤tzliche Binary Ressorce im Output enthalten sein sollen. Hat bei AnhÃ¤ngen keine Funktion. Default: false
+originaleRechnung
+0..1
+boolean
+Angabe ob die originale Rechnung inkl. Signatur neben dem angereicherten Rechnungsdokument als zusÃ¤tzliche Binary Ressource im Output enthalten sein soll. Hat bei AnhÃ¤ngen keine Funktion. Default: false.
+Die originale Rechnung ist nur vom FdV an das ITSys-KTR direkt weiterzugeben. Falls das Rechnungsdokument ausgedruckt werden sollte durch immer das angereicherte PDF inkl. Barcode zu verwenden.
+Return Values (Out)
+Name
+Cardinality
+Type
+Documentation
+dokument
+1..1
+DocumentReference
+(
+DiPagDokumentenmetadatenIntern
+)
+DocumentReference-Ressource zum angefragten Dokumenttoken.
+dokument.pdf
+1..1
+Binary
+Binary-Ressource mit dem angereicherten PDF (inkl. Barcode) der Digitalen Patientenrechnung ODER dem angefragten Anhang (abhÃ¤ngig von der Art des angefragten Dokuments).
+dokument.strukturierteRechnungsinhalte
+0..1
+Binary
+Binary-Ressource mit den strukturierten Rechnungsinhalten der Digitalen Patientenrechnung (abhÃ¤ngig vom strukturierterRechnungsinhalt-Parameter).
+dokument.originaleRechnung
+0..1
+Binary
+Binary-Ressource mit der originalen Rechnung inkl. Signatur (abhÃ¤ngig vom originaleRechnung-Parameter).
+API-Zustand
+HTTP-Status-Code
+Erfolgsfall
+200 - OK
+Weitere Parameter in HTTP-Anfrage enthalten
+400 - Bad Request
+Syntax fÃ¼r Parameter ist nicht korrekt oder KardinalitÃ¤ten werden nicht eingehalten
+400 - Bad Request
+Kein valides Access-Token wird mitgesendet
+401 - Unauthorized
+Autorisierter Benutzer verfÃ¼gt Ã¼ber keine ausreichende Berechtigung die Interaktion auszufÃ¼hren
+403 - Forbidden
+Fehlende Berechtigung fÃ¼r die Krankenkasse das Dokument abzurufen (z.B. falls ein invalides Rechnungstoken verwendet wird)
+404 - Not Found
+Dokumnent kann anhand des Rechnungstokens nicht gefunden werden
+404 - Not Found
+Andere HTTP-Methode wird verwendet
+405 - Method Not Allowed
+Die DocumentReference-Ressource KANN direkt an den Client zurÃ¼ckgegeben werden ohne, dass diese in eine Parameter-Ressource eingebettet wird.
+Beispiele
+HTTP GET [fachdienst-endpunkt]/DocumentReference/$retrieve
+Parameter-Input
+XML
+JSON
+Link
+Parameters
+id :
+BeispielParameterRetrieveInput
+parameter
+name :
+token
+value :
+123-456-789
+parameter
+name :
+pdf
+value :
+True
+parameter
+name :
+strukturierterRechnungsinhalt
+value :
+False
+parameter
+name :
+originaleRechnung
+value :
+False
+<
+Parameters
+xmlns
+=
+"
+http://hl7.org/fhir
+"
+>
+<
+id
+value
+=
+"
+BeispielParameterRetrieveInput
+"
+/>
+<
+parameter
+>
+<
+name
+value
+=
+"
+token
+"
+/>
+<
+valueString
+value
+=
+"
+123-456-789
+"
+/>
+</
+parameter
+>
+<
+parameter
+>
+<
+name
+value
+=
+"
+pdf
+"
+/>
+<
+valueBoolean
+value
+=
+"
+true
+"
+/>
+</
+parameter
+>
+<
+parameter
+>
+<
+name
+value
+=
+"
+strukturierterRechnungsinhalt
+"
+/>
+<
+valueBoolean
+value
+=
+"
+false
+"
+/>
+</
+parameter
+>
+<
+parameter
+>
+<
+name
+value
+=
+"
+originaleRechnung
+"
+/>
+<
+valueBoolean
+value
+=
+"
+false
+"
+/>
+</
+parameter
+>
+</
+Parameters
+>
+{
+"
+resourceType
+"
+:
+"
+Parameters
+"
+,
+"
+id
+"
+:
+"
+BeispielParameterRetrieveInput
+"
+,
+"
+parameter
+"
+:
+[
+{
+"
+name
+"
+:
+"
+token
+"
+,
+"
+valueString
+"
+:
+"
+123-456-789
+"
+}
+,
+{
+"
+name
+"
+:
+"
+pdf
+"
+,
+"
+valueBoolean
+"
+:
+true
+}
+,
+{
+"
+name
+"
+:
+"
+strukturierterRechnungsinhalt
+"
+,
+"
+valueBoolean
+"
+:
+false
+}
+,
+{
+"
+name
+"
+:
+"
+originaleRechnung
+"
+,
+"
+valueBoolean
+"
+:
+false
+}
+]
+}
+BeispielParameterRetrieveInput
+Antwort des Fachdienstes im Erfolgsfall:
+HTTP 200 OK
+mit Body:
+Parameter-Output
+XML
+JSON
+Link
+Parameters
+id :
+BeispielParameterRetrieveOutput
+parameter
+name :
+dokument
+resource
+id :
+BeispielDocumentReferenceRechnungRetrieve
+meta
+extension
+extension
+url :
+markierung
+value
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-markierung-cs
+code :
+eingereicht-frontend
+display :
+Eingereicht (per Frontend)
+extension
+url :
+zeitpunkt
+value :
+2024-01-15T10:00:00Z
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-markierung
+profile :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-dokumentenmetadaten-intern
+tag
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsstatus-cs
+code :
+offen
+display :
+Offen
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-rechnungsdatum
+value :
+2024-01-10
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-zahlungszieldatum
+value :
+2024-02-10
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-gesamtbetrag
+value
+value :
+120
+currency :
+EUR
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-fachrichtung
+value
+system :
+http://ihe-d.de/CodeSystems/AerztlicheFachrichtungen
+code :
+ALLG
+display :
+Allgemeinmedizin
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-behandlungsart
+value
+system :
+http://terminology.hl7.org/CodeSystem/v3-ActCode
+code :
+AMB
+identifier
+system :
+http://example.org/fhir/sid/rechnungsids
+value :
+123-456-789
+status :
+current
+type
+coding
+system :
+http://dvmd.de/fhir/CodeSystem/kdl
+code :
+AM010106
+display :
+Rechnung ambulante/stationäre Behandlung
+subject
+display :
+Max Mustermann
+description :
+Rechnung Reiseimpfung vom 10.01.2024
+content
+attachment
+contentType :
+application/pdf
+url :
+[FD-endpunkt]/Binary/id-der-originalen-rechnung
+format
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-attachment-format-cs
+code :
+originaleRechnung
+content
+attachment
+contentType :
+application/pdf
+url :
+[FD-endpunkt]/Binary/id-der-angereicherten-rechnung
+format
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-attachment-format-cs
+code :
+angereichertesPDF
+content
+attachment
+contentType :
+application/fhir+json
+url :
+[FD-endpunkt]/Binary/id-des-strukturierten-Rechnungsinhalts
+format
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-attachment-format-cs
+code :
+rechnungsinhalt
+parameter
+name :
+dokument.pdf
+resource
+id :
+BeispielBinarySubmitOutput3-FD
+contentType :
+application/pdf
+data :
+JVBERi0xLjcNCiW1tbW1DQoxIDAgb2JqDQo8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFIvTGFuZyhkZSkgL1N0cnVjdFRyZWVSb290IDEwIDAgUi9NYXJrSW5mbzw8L01hcmtlZCB0cnVlPj4vTWV0YWRhdGEgMjAgMCBSL1ZpZXdlclByZWZlcmVuY2VzIDIxIDAgUj4+DQplbmRvYmoNCjIgMCBvYmoNCjw8L1R5cGUvUGFnZXMvQ291bnQgMS9LaWRzWyAzIDAgUl0gPj4NCmVuZG9iag0KMyAwIG9iag0KPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9SZXNvdXJjZXM8PC9Gb250PDwvRjEgNSAwIFI+Pi9FeHRHU3RhdGU8PC9HUzcgNyAwIFIvR1M4IDggMCBSPj4vUHJvY1NldFsvUERGL1RleHQvSW1hZ2VCL0ltYWdlQy9JbWFnZUldID4+L01lZGlhQm94WyAwIDAgNTk1LjMyIDg0MS45Ml0gL0NvbnRlbnRzIDQgMCBSL0dyb3VwPDwvVHlwZS9Hcm91cC
+[... gekürzt ...]
+
+---
+
+### Seite: https://simplifier.net/guide/digitalepatientenrechnung-implementierungsleitfaden/Startseite/Artefakte-Inhalte?version=1.0.6
+
+Artefakte-Inhalte
+Artefakte-Inhalte
+DiPagInstitution (Organization)
+Profil
+Anmerkungen zu Must-Support Elementen
+DiPagPerson (Practitioner)
+Profil
+Anmerkungen zu Must-Support Elementen
+DiPagPatient (Patient)
+Profil
+Anmerkungen zu Must-Support Elementen
+DiPagRechnung (Invoice)
+Profil
+Anmerkungen zu Must-Support Elementen
+DiPagRechnungsposition (ChargeItem)
+Profil
+Anmerkungen zu Must-Support Elementen
+DiPagRechnungsdiagnose (Condition)
+Profil
+Anmerkungen zu Must-Support Elementen
+DiPagRechnungsprozedur (Procedure)
+Profil
+Anmerkungen zu Must-Support Elementen
+DiPagRechnungsbundle (Bundle)
+Profil
+Anmerkungen zu Must-Support Elementen
+Terminologien
+Ãbersicht
+CodeSystem: DiPagAbrechnungsDiagnoseUseCS
+CodeSystem: DiPagRechnungspositionTypeCS
+CodeSystem: DiPagParticipantRoleCS
+CodeSystem: DiPagRechnungAbrechnungsartCS
+CodeSystem: DiPagRechnungIdentifierTypeCS
+CodeSystem: DiPagRechnungMarkierungCS
+CodeSystem: DiPagRechnungSubmitModusCS
+CodeSystem: DiPagRechnungTypeCS
+CodeSystem: DiPagRechnungsartCS
+CodeSystem: DiPagRechnungspositionFaktorIdAuspraegungenCS
+CodeSystem: DiPagRechnungspositionZusatzCS
+CodeSystem: DiPagARechnungsstatusCS
+CodeSystem: DiPagTotalPriceComponentTypeCS
+Extensions
+Invoice-Behandlungszeitraum
+Invoice-AbrechnungsDiagnoseProzedur
+Invoice-AbrechnungsDiagnoseProzedurFreitext
+Invoice-Fachrichtung
+Invoice-Zusatzinformation
+Invoice-Teilsumme
+Invoice-Kassenanteil
+Invoice-Zahlungsziel
+Invoice-Antragsreferenz
+Invoice-Korrekturrechnung
+ChargeItem-Rechnungspositionstyp
+ChargeItem-Zusatz
+ChargeItem-WegegeldReiseentschÃ¤digung
+ChargeItem-GebÃ¼hrenordnungAngaben
+ChargeItem-ZahnRegion
+Beispiele
+Im IG sind zwei Musterbeispiele fÃ¼r die Rechnungsinhalte enthalten:
+Dieses stellt ein Maximalbeispiel dar, welches alle mÃ¶glichen Elemente befÃ¼llt. Es basiert auf keiner real existierenden Rechnung, sondern dient ausschlieÃlich der Veranschaulichung aller mÃ¶glichen Elemente und deren BefÃ¼llung.
+Bundle-Example
+XML
+JSON
+Link
+Bundle
+id :
+BundleExample
+meta
+profile :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsbundle
+type :
+collection
+timestamp :
+2024-03-15T14:30:00+01:00
+entry
+fullUrl :
+urn:uuid:c3d4e5f6-4b5c-6d7e-1f2a-3b4c5d6e7f8a
+resource
+id :
+c3d4e5f6-4b5c-6d7e-1f2a-3b4c5d6e7f8a
+meta
+profile :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnung
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-behandlungsart
+value
+system :
+http://terminology.hl7.org/CodeSystem/v3-ActCode
+code :
+AMB
+display :
+ambulatory
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-fachrichtung
+value
+system :
+http://ihe-d.de/CodeSystems/AerztlicheFachrichtungen
+code :
+MZKH
+display :
+Zahnmedizin
+extension
+url :
+http://hl7.org/fhir/5.0/StructureDefinition/extension-Invoice.period[x]
+value
+start :
+2024-01-15
+end :
+2024-03-10
+extension
+extension
+url :
+Referenz
+value
+reference :
+Condition/f0a1b2c3-1e2f-3a4b-8c9d-0e1f2a3b4c5d
+extension
+url :
+Use
+value
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-abrechnungs-diagnose-use-CS
+code :
+main-diagnosis
+display :
+Hauptdiagnose
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/DiPagAbrechnungsDiagnoseProzedur
+extension
+extension
+url :
+Referenz
+value
+reference :
+Condition/a1b2c3d4-2f3a-4b5c-9d0e-1f2a3b4c5d6e
+extension
+url :
+Referenz
+value
+reference :
+Procedure/b2c3d4e5-3a4b-5c6d-0e1f-2a3b4c5d6e7f
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/DiPagAbrechnungsDiagnoseProzedur
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/DiPagAbrechnungsDiagnoseProzedurFreitext
+value :
+Behandlung von Karies und Parodontitis mit Implantation
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/DiPagInvoiceBasedOn
+value
+type
+coding
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-identifier-type-cs
+code :
+antragsreferenz
+system :
+https://example.org/fhir/sid/kostenplan
+value :
+HKP-2024-001-123456
+identifier
+type
+coding
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-identifier-type-cs
+code :
+invoice
+system :
+https://zahnarzt-schulz.de/fhir/sid/rechnungsnummer
+value :
+RG-2024-001234
+status :
+issued
+type
+coding
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-abrechnungsart-cs
+code :
+GOÄ
+display :
+Gebührenordnung für Ärzte
+coding
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsart-cs
+code :
+ABSCHLUSS
+display :
+Abschlussrechnung
+subject
+reference :
+Patient/8e2b7c2a-4f3a-4e7a-9c1a-2d6b8f7e1a3c
+recipient
+reference :
+Patient/8e2b7c2a-4f3a-4e7a-9c1a-2d6b8f7e1a3c
+identifier
+type
+coding
+system :
+http://fhir.de/CodeSystem/identifier-type-de-basis
+code :
+KVZ10
+system :
+http://fhir.de/sid/gkv/kvid-10
+value :
+K123456789
+display :
+Max Mustermann
+date :
+2024-03-15
+participant
+role
+coding
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-participant-role-cs
+code :
+leistungserbringer
+actor
+reference :
+Practitioner/d2e3f4a5-3c4d-5e6f-0a1b-2c3d4e5f6a7b
+participant
+role
+coding
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-participant-role-cs
+code :
+forderungsinhaber
+actor
+reference :
+Organization/e3f4a5b6-4d5e-6f7a-1b2c-3d4e5f6a7b8c
+issuer
+reference :
+Organization/e3f4a5b6-4d5e-6f7a-1b2c-3d4e5f6a7b8c
+lineItem
+sequence :
+1
+chargeItem
+reference :
+ChargeItem/a5b6c7d8-6f7a-8b9c-3d4e-5f6a7b8c9d0e
+priceComponent
+type :
+base
+amount
+value :
+29.35
+currency :
+EUR
+priceComponent
+type :
+tax
+amount
+value :
+4.69
+currency :
+EUR
+lineItem
+sequence :
+3
+chargeItem
+reference :
+ChargeItem/b6c7d8e9-7a8b-9c0d-4e5f-6a7b8c9d0e1f
+priceComponent
+type :
+base
+amount
+value :
+142.8
+currency :
+EUR
+priceComponent
+type :
+tax
+amount
+value :
+22.8
+currency :
+EUR
+lineItem
+sequence :
+4
+chargeItem
+reference :
+ChargeItem/c7d8e9f0-8b9c-0d1e-5f6a-7b8c9d0e1f2a
+priceComponent
+type :
+base
+amount
+value :
+952
+currency :
+EUR
+priceComponent
+type :
+tax
+amount
+value :
+152
+currency :
+EUR
+lineItem
+sequence :
+5
+chargeItem
+reference :
+ChargeItem/d8e9f0a1-9c0d-1e2f-6a7b-8c9d0e1f2a3b
+priceComponent
+type :
+base
+amount
+value :
+53.55
+currency :
+EUR
+priceComponent
+type :
+tax
+amount
+value :
+8.55
+currency :
+EUR
+lineItem
+sequence :
+6
+chargeItem
+reference :
+ChargeItem/e9f0a1b2-0d1e-2f3a-7b8c-9d0e1f2a3b4c
+priceComponent
+type :
+base
+amount
+value :
+238
+currency :
+EUR
+priceComponent
+type :
+tax
+amount
+value :
+45.22
+currency :
+EUR
+totalPriceComponent
+type :
+base
+code
+coding
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-total-price-component-type-cs
+code :
+SummeRechnungspositionen
+display :
+Summe aller Rechnungspositionen
+amount
+value :
+1415.7
+currency :
+EUR
+totalPriceComponent
+type :
+base
+code
+coding
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-total-price-component-type-cs
+code :
+Fremdlaborleistungen
+display :
+Fremdlaborleistungen
+amount
+value :
+800
+currency :
+EUR
+totalPriceComponent
+type :
+deduction
+code
+coding
+system :
+https://gematik.de/fhir/dipag/CodeSystem/dipag-total-price-component-type-cs
+code :
+FestzuschussKasse
+display :
+Festzuschuss Kasse
+amount
+value :
+-250
+currency :
+EUR
+totalNet
+value :
+1415.7
+currency :
+EUR
+totalGross
+value :
+1648.96
+currency :
+EUR
+paymentTerms :
+Überweisung auf Konto: IBAN DE89370400440532013000, BIC COBADEFFXXX. Zahlbar bis zum 30.04.2024 ohne Abzug.
+extension
+url :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-zahlungsziel
+value :
+2024-04-30
+note
+text :
+Gemäß §1 Abs. 2 GOÄ werden diese Leistungen nach dieser Gebührenordnung für Ärzte berechnet. Bitte überweisen Sie den Betrag innerhalb von 14 Tagen.
+entry
+fullUrl :
+urn:uuid:8e2b7c2a-4f3a-4e7a-9c1a-2d6b8f7e1a3c
+resource
+id :
+8e2b7c2a-4f3a-4e7a-9c1a-2d6b8f7e1a3c
+meta
+profile :
+https://gematik.de/fhir/dipag/StructureDefinition/dipag-patient
+identifier
+type
+coding
+system :
+http://fhir.de/CodeSystem/identifier-type-de-basis
+code :
+KVZ10
+system :
+http://fhir.de/sid/gkv/kvid-10
+value :
+K123456789
+assigner
+identifier
+type
+coding
+system :
+http://terminology.hl7.org/CodeSystem/v2-0203
+code :
+XX
+system :
+http://fhir.de/sid/arge-ik/iknr
+value :
+109500969
+name
+use :
+official
+text :
+Max Mustermann
+family :
+Mustermann
+given :
+Max
+gender :
+male
+bi
+[... gekürzt ...]
+
+---
+
+### Seite: https://simplifier.net/guide/digitalepatientenrechnung-implementierungsleitfaden/Startseite/Artefakte-Metadaten?version=1.0.6
+
+Artefakte-Metadaten
+Artefakte-Metadaten
+CapabilityStatementFD
+Akteur: CapabilityStatementFD
+DiPagDokumentenmetadaten Intern (DocumentReference)
+Profil
+Anmerkungen zu Must-Support Elementen
+Beispiele
+DiPagDokumentenmetadaten Eingang (DocumentReference)
+Profil
+Anmerkungen zu Must-Support Elementen
+Beispiele
+DiPagNutzungsprotokoll (AuditEvent)
+Profil
+Anmerkungen zu Must-Support Elementen
+Beispiele
+DiPagRechnungsdokument (Binary)
+Profil
+Anmerkungen zu Must-Support Elementen
+Terminologien
+Ãbersicht
+CodeSystem: DiPagAttachmentFormatCS
+CodeSystem: DiPagDokumentArtDerArchivierungCS
+CodeSystem: DiPagOperationenCS
+CodeSystem: DiPagParticipantRoleCS
+Extensions
+DocumentReference-markierung
+DocumentReference-docRef-signature
+DocumentReference-rechnungsdatum
+DocumentReference-zahlungszieldatum
+DocumentReference-gesamtbetrag
+DocumentReference-fachrichtung
+DocumentReference-leistungsart
+DocumentReference-behandlungsart

@@ -1,0 +1,550 @@
+## CapabilityStatement: CapabilityStatementFD
+URL: https://gematik.de/fhir/dipag/CapabilityStatement/DiPagCapabilityStatementFD
+Beschreibung: Dieses CapabilityStatement beschreibt alle Interaktionen, 
+  die ein DiPag-konformer Fachdienst unterstützen MUSS bzw. KANN.
+
+Resource Patient: ['read', 'search-type'] | Suche: ['_id', 'identifier', 'birthdate']
+Resource DocumentReference: ['read', 'search-type'] | Suche: ['_id', '_tag', 'subject', 'author', 'type', 'dipag-markierung', 'subject-display', 'author-display']
+Resource AuditEvent: ['read', 'search-type'] | Suche: ['_id', 'agent', 'date']
+Resource Binary: ['read'] | Suche: []
+
+---
+
+## CodeSystem: DiPagAbrechnungsDiagnoseUseCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-abrechnungs-diagnose-use-cs
+Beschreibung: 
+
+---
+
+## CodeSystem: DiPagAttachmentFormatCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-attachment-format-cs
+Beschreibung: CodeSystem für die Abbildung von verschieden Formatinhalten eines Dokuments
+
+---
+
+## CodeSystem: DiPagRechnungspositionTypeCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-chargeitem-type-cs
+Beschreibung: 
+
+---
+
+## CodeSystem: DiPagDokumentArtDerArchivierungCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-dokument-artderarchivierung-cs
+Beschreibung: CodeSystem für die Differenzierung von verschiedenen Arten von Markierungen eines Dokumentes
+
+---
+
+## CodeSystem: DiPagOperationenCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-operationen-cs
+Beschreibung: 
+
+---
+
+## CodeSystem: DiPagParticipantRoleCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-participant-role-cs
+Beschreibung: 
+
+---
+
+## CodeSystem: DiPagPropRestInterationsCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-prop-rest-interactions-cs
+Beschreibung: 
+
+---
+
+## CodeSystem: DiPagRechnungAbrechnungsartCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-abrechnungsart-cs
+Beschreibung: CodeSystem für die verschiedenen Abrechnungsarten innerhalb einer E-Rechnnung
+
+---
+
+## CodeSystem: DiPagRechnungIdentifierTypeCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-identifier-type-cs
+Beschreibung: 
+
+---
+
+## CodeSystem: DiPagRechnungMarkierungCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-markierung-cs
+Beschreibung: CodeSystem für die Differenzierung von verschiedenen Arten von Markierungen eines Dokumentes
+
+---
+
+## CodeSystem: DiPagRechnungSubmitModusCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-submit-modus-cs
+Beschreibung: CodeSystem für die Differenzierung von der Verarbeitungsmodi für $erchnung-submit
+
+---
+
+## CodeSystem: DiPagRechnungTypeCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-type-cs
+Beschreibung: CodeSystem für die Differenzierung von verschiedenen Typen einer E-Rechnnung
+
+---
+
+## CodeSystem: DiPagRechnungsartCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsart-cs
+Beschreibung: CodeSystem für die verschiedenen Rechnungsarten innerhalb einer E-Rechnnung
+
+---
+
+## CodeSystem: DiPagRechnungspositionFaktorGruendeCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsposition-faktor-gruende-cs
+Beschreibung: 
+
+---
+
+## CodeSystem: DiPagRechnungspositionZusatzCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsposition-zusatz-cs
+Beschreibung: 
+
+---
+
+## CodeSystem: DiPagARechnungsstatusCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsstatus-cs
+Beschreibung: CodeSystem für die Abbildung von verschieden Status eines Rechnungungsdokuments
+
+---
+
+## CodeSystem: DiPagTotalPriceComponentTypeCS
+URL: https://gematik.de/fhir/dipag/CodeSystem/dipag-total-price-component-type-cs
+Beschreibung: 
+
+---
+
+## OperationDefinition: DiPagChangeStatus
+URL: https://gematik.de/fhir/dipag/OperationDefinition/ChangeStatus
+Beschreibung: 
+
+---
+
+## OperationDefinition: DiPagErase
+URL: https://gematik.de/fhir/dipag/OperationDefinition/Erase
+Beschreibung: 
+
+---
+
+## OperationDefinition: DiPagProcessFlag
+URL: https://gematik.de/fhir/dipag/OperationDefinition/ProcessFlag
+Beschreibung: 
+
+---
+
+## OperationDefinition: DiPagRetrieve
+URL: https://gematik.de/fhir/dipag/OperationDefinition/Retrieve
+Beschreibung: 
+
+---
+
+## OperationDefinition: DiPagSubmit
+URL: https://gematik.de/fhir/dipag/OperationDefinition/Submit
+Beschreibung: 
+
+---
+
+## SearchParameter: DiPagDocRefAuthorDisplay
+URL: https://gematik.de/fhir/dipag/SearchParameter/dipag-docRef-author-display
+Beschreibung: Ein SearchParameter auf der Ressource DocumentReference, der die Suche nach dem Text in author.display ermöglicht.
+
+---
+
+## SearchParameter: DiPagDocRefSubjectDisplay
+URL: https://gematik.de/fhir/dipag/SearchParameter/dipag-docRef-subject-display
+Beschreibung: Ein SearchParameter auf der Ressource DocumentReference, der die Suche nach dem Text in subject.display ermöglicht.
+
+---
+
+## SearchParameter: DiPagMakierung
+URL: https://gematik.de/fhir/dipag/SearchParameter/dipag-markierung
+Beschreibung: Ein SearchParameter auf der Ressource DocumentReference, der die Suche nach einer manuellen Markierung ermöglicht.
+
+---
+
+## StructureDefinition: DiPagAbrechnungsDiagnoseProzedur
+URL: https://gematik.de/fhir/dipag/StructureDefinition/DiPagAbrechnungsDiagnoseProzedur
+Beschreibung: Diese Extension erlaubt es einer Invoice Diagnosen oder Prozeduren, incl. Qualifier wie bspw: "Primär-DRG" zuzuordnen. Dies ermöglicht unter anderem das Zuordnen von Haupt- und Nebendiagnosen zu einem Account zum Zweck der DRG Erstellung.
+
+---
+
+## StructureDefinition: DiPagAbrechnungsDiagnoseProzedurFreitext
+URL: https://gematik.de/fhir/dipag/StructureDefinition/DiPagAbrechnungsDiagnoseProzedurFreitext
+Beschreibung: 
+
+---
+
+## StructureDefinition: DiPagInvoiceBasedOn
+URL: https://gematik.de/fhir/dipag/StructureDefinition/DiPagInvoiceBasedOn
+Beschreibung: Fügt die Extension basedOn hinzu, die es in R4 bereits für Invoice gab (https://hl7.org/fhir/R4/extension-event-basedon.html) leider im aktuellen Extension Pack aber nicht mehr den Context Invoice hat.
+
+---
+
+## StructureDefinition: DiPagInvoiceReplaces
+URL: https://gematik.de/fhir/dipag/StructureDefinition/DiPagInvoiceReplaces
+Beschreibung: Fügt die Extension replaces hinzu, die es in R4 bereits für Invoice gab (https://hl7.org/fhir/R4/extension-request-replaces.html) leider im aktuellen Extension Pack aber nicht mehr den Context Invoice hat.
+
+---
+
+## StructureDefinition: DiPagRechnungspositionBehandlungsdatum
+URL: https://gematik.de/fhir/dipag/StructureDefinition/DiPagRechnungspositionBehandlungsdatum
+Beschreibung: 
+
+---
+
+## StructureDefinition: DiPagRechnungspositionZusatz
+URL: https://gematik.de/fhir/dipag/StructureDefinition/DiPagRechnungspositionZusatz
+Beschreibung: In dieser Extension wird der Zusatz zu einer Rechnungsposition im Kontext der Digitalen Patientenrechnung abgebildet.
+
+---
+
+## StructureDefinition: DiPagTeilsumme
+URL: https://gematik.de/fhir/dipag/StructureDefinition/DiPagTeilsumme
+Beschreibung: 
+
+---
+
+## StructureDefinition: DiPagTokenStornierteRechnung
+URL: https://gematik.de/fhir/dipag/StructureDefinition/DiPagTokenStornierteRechnung
+Beschreibung: 
+
+---
+
+## StructureDefinition: DiPagZusatzinformationZurAbrechnungsart
+URL: https://gematik.de/fhir/dipag/StructureDefinition/DiPagZusatzinformationZurAbrechnungsart
+Beschreibung: Die Abrechnung nach §13 kann ergänzend zu den grundsätzlichen Ausrichtungen der Abrechnung aufgeführt werden. Diese Extension erlaubt es, die Ausrichtung der Rechnung entsprechend zu flaggen.
+
+---
+
+## StructureDefinition: ExtensionAbrechnungsDiagnoseProzedur
+URL: https://gematik.de/fhir/erg/StructureDefinition/ExtensionAbrechnungsDiagnoseProzedur
+Beschreibung: Diese Extension erlaubt es einer Invoice Diagnosen oder Prozeduren, incl. Qualifier wie bspw: "Primär-DRG" zuzuordnen. Dies ermöglicht unter anderem das Zuordnen von Haupt- und Nebendiagnosen zu einem Account zum Zweck der DRG Erstellung.
+
+---
+
+## StructureDefinition: InvoicePeriod
+URL: http://hl7.org/fhir/5.0/StructureDefinition/extension-Invoice.period[x]
+Beschreibung: 
+
+---
+
+## StructureDefinition: DiPagAbzugKassenanteil
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-abzug-kassenanteil
+Beschreibung: 
+Must-Support (4): Extension.value[x].value, Extension.value[x].unit, Extension.value[x].system, Extension.value[x].code
+
+---
+
+## StructureDefinition: DiPagBehandlungsart
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-behandlungsart
+Beschreibung: 
+
+---
+
+## StructureDefinition: DiPagDocRefFachrichtung
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-fachrichtung
+Beschreibung: Extension zur Angabe der Fachrichtung zur Steuerung des Abrechungsworkflows
+Must-Support (1): Extension.value[x]
+
+---
+
+## StructureDefinition: DiPagDocRefLeistungsart
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-leistungsart
+Beschreibung: Extension zur Angabe einer Leistungsart
+Must-Support (1): Extension.value[x]
+
+---
+
+## StructureDefinition: DiPagDocRefSignature
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-signature
+Beschreibung: Extension zur Abbildung einer Digitalen Signatur über die Rechnungsrepräsentation, sowie den strukturierten Rechnungsinhalten
+Must-Support (1): Extension.value[x]
+
+---
+
+## StructureDefinition: DiPagDocumentReferenceGesamtbetrag
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-gesamtbetrag
+Beschreibung: 
+Must-Support (1): Extension.value[x]
+
+---
+
+## StructureDefinition: DiPagDocumentReferenceMarkierung
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-markierung
+Beschreibung: 
+Constraints (error):
+  - Extension: Details zum Gelesen-Status können nur angegeben werden wenn die Markierung vom Typ 'Gelesen' ist
+  - Extension: Details zur Art der Archivierung können nur angegeben werden wenn die Markierung vom Typ 'Archiviert' ist
+  - Extension: Details zu Status mit Kostenträger-Referenz können nur angegeben werden wenn die Markierung vom Typ 'eingereicht-frontend', eingereicht-post, 'geteilt' oder 'abgerufen' ist
+
+---
+
+## StructureDefinition: DiPagDocumentReferenceRechnungsdatum
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-rechnungsdatum
+Beschreibung: 
+Must-Support (1): Extension.value[x]
+
+---
+
+## StructureDefinition: DiPagDocumentReferenceZahlungszieldatum
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-zahlungszieldatum
+Beschreibung: 
+Must-Support (1): Extension.value[x]
+
+---
+
+## StructureDefinition: DiPagDokumentenmetadatenEingang
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-dokumentenmetadaten-eingang
+Beschreibung: 
+Must-Support (34): DocumentReference.meta.extension, DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.identifier, DocumentReference.identifier.system, DocumentReference.identifier.value, DocumentReference.status, DocumentReference.type, DocumentReference.type.coding, DocumentReference.type.coding.system, DocumentReference.type.coding.code, DocumentReference.type.coding.display, DocumentReference.type.coding, DocumentReference.subject, DocumentReference.subject.display, DocumentReference.description, DocumentReference.content, DocumentReference.content
+Constraints (error):
+  - DocumentReference: Ein Dokument kann entweder ein Anhang enthalten oder ein Rechnungsdokument inkl. strukturierten Rechnungsinhalten.
+
+---
+
+## StructureDefinition: DiPagDokumentenmetadatenIntern
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-dokumentenmetadaten-intern
+Beschreibung: 
+Must-Support (118): DocumentReference.meta.extension, DocumentReference.meta.extension, DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension.value[x].identifier, DocumentReference.meta.extension.extension.value[x].display, DocumentReference.meta.tag, DocumentReference.meta.tag, DocumentReference.meta.tag.system, DocumentReference.meta.tag.code
+
+---
+
+## StructureDefinition: DiPagDokumentenmetadaten
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-dokumentenmetadaten
+Beschreibung: 
+Must-Support (58): DocumentReference.meta.extension, DocumentReference.meta.extension, DocumentReference.meta.tag, DocumentReference.meta.tag, DocumentReference.meta.tag.system, DocumentReference.meta.tag.code, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.identifier, DocumentReference.identifier.system, DocumentReference.identifier.value, DocumentReference.status, DocumentReference.type, DocumentReference.type.coding
+Constraints (error):
+  - DocumentReference: Eine Signature muss vorhanden sein, falls es sich bei der DocumentReference um eine Rechnung handelt.
+  - DocumentReference: Ein Dokument kann entweder ein Anhang enthalten oder ein Rechnungsdokument inkl. strukturierten Rechnungsinhalten.
+
+---
+
+## StructureDefinition: DiPagFachrichtung
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-fachrichtung
+Beschreibung: 
+
+---
+
+## StructureDefinition: DiPagInstitution
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-institution
+Beschreibung: 
+Must-Support (44): Organization.identifier, Organization.identifier, Organization.identifier.type, Organization.identifier.system, Organization.identifier.value, Organization.identifier, Organization.identifier.type, Organization.identifier.system, Organization.identifier.value, Organization.identifier, Organization.identifier.type, Organization.identifier.system, Organization.identifier.value, Organization.identifier, Organization.identifier.type, Organization.identifier.system, Organization.identifier.value, Organization.identifier, Organization.identifier.type, Organization.identifier.value
+
+---
+
+## StructureDefinition: DiPagNutzungsprotokoll
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-nutzungsprotokoll
+Beschreibung: 
+Must-Support (21): AuditEvent.type, AuditEvent.subtype, AuditEvent.action, AuditEvent.recorded, AuditEvent.outcome, AuditEvent.agent, AuditEvent.agent.type, AuditEvent.agent.who, AuditEvent.agent.who.identifier, AuditEvent.agent.who.display, AuditEvent.agent.requestor, AuditEvent.source.observer.display, AuditEvent.entity, AuditEvent.entity.what, AuditEvent.entity.what.display, AuditEvent.entity.name, AuditEvent.entity.description, AuditEvent.entity, AuditEvent.entity.what.identifier.type, AuditEvent.entity.what.identifier.system
+
+---
+
+## StructureDefinition: DiPagPatient
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-patient
+Beschreibung: 
+Must-Support (38): Patient.identifier, Patient.identifier, Patient.identifier.type, Patient.identifier.system, Patient.identifier.value, Patient.identifier.assigner, Patient.identifier.assigner.identifier, Patient.identifier.assigner.identifier.type, Patient.identifier.assigner.identifier.system, Patient.identifier.assigner.identifier.value, Patient.name, Patient.name.use, Patient.name.text, Patient.name.family, Patient.name.family.extension, Patient.name.family.extension, Patient.name.family.extension, Patient.name.given, Patient.name.prefix, Patient.name.prefix.extension
+
+---
+
+## StructureDefinition: DiPagPerson
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-person
+Beschreibung: Das Profil DiPagPerson wird in für die Rolle 'Behandelnder Leistungserbringer' oder 'Abweichender Forderungsinhaber' verwendet.
+Must-Support (41): Practitioner.identifier, Practitioner.identifier, Practitioner.identifier.type, Practitioner.identifier.system, Practitioner.identifier.value, Practitioner.identifier, Practitioner.identifier.type, Practitioner.identifier.value, Practitioner.name, Practitioner.name.use, Practitioner.name.text, Practitioner.name.family, Practitioner.name.family.extension, Practitioner.name.family.extension, Practitioner.name.family.extension, Practitioner.name.given, Practitioner.name.prefix, Practitioner.name.prefix.extension, Practitioner.telecom, Practitioner.telecom
+
+---
+
+## StructureDefinition: DiPagRechnung
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnung
+Beschreibung: 
+Must-Support (99): Invoice.extension, Invoice.extension.value[x], Invoice.extension.value[x].start, Invoice.extension.value[x].end, Invoice.extension.value[x], Invoice.extension, Invoice.extension.extension.value[x], Invoice.extension.extension.value[x], Invoice.extension, Invoice.extension.value[x], Invoice.extension, Invoice.extension.value[x], Invoice.extension.value[x].system, Invoice.extension.value[x].code, Invoice.extension, Invoice.extension.value[x], Invoice.extension.value[x].system, Invoice.extension.value[x].code, Invoice.extension, Invoice.extension.value[x]
+
+---
+
+## StructureDefinition: DiPagRechnungsBundle
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsbundle
+Beschreibung: Dieses Profil stellt das collection-Bundle dar, mit welchem die strukturierten Rechnungsinhalte zusammengefasst und als base64-kodiertes Binary in der DocumentReference referenziert werden.
+Must-Support (4): Bundle.type, Bundle.timestamp, Bundle.entry, Bundle.entry.resource
+
+---
+
+## StructureDefinition: DiPagRechnungsdiagnose
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsdiagnose
+Beschreibung: 
+Must-Support (13): Condition.code, Condition.code.coding, Condition.code.coding, Condition.code.coding.extension, Condition.code.coding.extension.value[x], Condition.code.coding.extension.value[x].system, Condition.code.coding.extension.value[x].code, Condition.code.coding.system, Condition.code.coding.code, Condition.code.coding.display, Condition.subject, Condition.subject.reference, Condition.onset[x]
+
+---
+
+## StructureDefinition: DiPagRechnungsdokument
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsdokument
+Beschreibung: 
+Must-Support (2): Binary.contentType, Binary.data
+
+---
+
+## StructureDefinition: DiPagRechnungspositionGOAngaben
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsposition-go-angaben
+Beschreibung: 
+
+---
+
+## StructureDefinition: DiPagRechnungspositionType
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsposition-type
+Beschreibung: In dieser Extension wird der Typ einer Rechnungsposition im Kontext der Digitalen Patientenrechnung abgebildet.
+
+---
+
+## StructureDefinition: DiPagRechnungsposition
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsposition
+Beschreibung: 
+Must-Support (86): ChargeItem.extension, ChargeItem.extension.value[x], ChargeItem.extension.value[x].system, ChargeItem.extension.value[x].code, ChargeItem.extension, ChargeItem.extension.value[x], ChargeItem.extension.value[x].system, ChargeItem.extension.value[x].code, ChargeItem.extension, ChargeItem.extension.extension, ChargeItem.extension.extension.extension, ChargeItem.extension.extension.extension.value[x], ChargeItem.extension.extension.extension.value[x].value, ChargeItem.extension.extension.extension.value[x].unit, ChargeItem.extension.extension.extension.value[x].system, ChargeItem.extension.extension.extension.value[x].code, ChargeItem.extension.extension.extension, ChargeItem.extension.extension.extension.value[x], ChargeItem.extension.extension, ChargeItem.extension.extension.extension
+
+---
+
+## StructureDefinition: DiPagRechnungsprozedur
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsprozedur
+Beschreibung: 
+Must-Support (12): Procedure.status, Procedure.code, Procedure.code.coding, Procedure.code.coding, Procedure.code.coding.system, Procedure.code.coding.code, Procedure.code.coding.display, Procedure.subject, Procedure.subject.reference, Procedure.performed[x], Procedure.performed[x], Procedure.performed[x]
+
+---
+
+## StructureDefinition: DiPagTaskRequestedPerformer
+URL: http://hl7.org/fhir/5.0/StructureDefinition/extension-Task.requestedPerformer
+Beschreibung: 
+Must-Support (3): Extension.value[x], Extension.value[x].reference, Extension.value[x].identifier
+
+---
+
+## StructureDefinition: DiPagWegegeldReiseentschaedigung
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-wegegeld-reiseentschaedigung
+Beschreibung: 
+
+---
+
+## StructureDefinition: DiPagZahlungsziel
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-zahlungsziel
+Beschreibung: 
+
+---
+
+## StructureDefinition: DiPagZahnRegion
+URL: https://gematik.de/fhir/dipag/StructureDefinition/dipag-zahnregion
+Beschreibung: In dieser Extension wird die Angabe der Zahn/Region an einer Rechnungsposition der Digitalen Patientenrechnung abgebildet.
+
+---
+
+## ValueSet: DiPagVerkehrsmittel
+URL: https://gematik.de/fhir/dipag/ValueSet/DiPagVerkehrsmittel
+Beschreibung: Dieses ValueSet bietet eine Auswahl an Verkehrsmitteln, die im Rahmen einer Reisekostenentschädigung ausgewählt werden können.
+Codes (http://snomed.info/sct): 46160005: Motor vehicle; 52387005: Taxi; 716367000: Transportation by public transport; 46274009: Jet airplane
+
+---
+
+## ValueSet: DiPagAbrechnungsDiagnoseUseVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-abrechnungs-diagnose-use-vs
+Beschreibung: 
+
+---
+
+## ValueSet: DiPagAuditEventAgentTypeVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-audit-event-agent-type-vs
+Beschreibung: 
+Codes (http://terminology.hl7.org/CodeSystem/extra-security-role-type): humanuser: human user; dataprocessor: data processor
+
+---
+
+## ValueSet: DiPagAuditEventSubTypeVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-audit-event-sub-type-vs
+Beschreibung: 
+
+---
+
+## ValueSet: DiPagAuditEventTypeVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-audit-event-type-vs
+Beschreibung: 
+Codes (http://dicom.nema.org/resources/ontology/DCM): 110100: Application Activity
+Codes (http://terminology.hl7.org/CodeSystem/audit-event-type): rest: RESTful Operation
+
+---
+
+## ValueSet: DiPagRechnungspositionTypeVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-chargeitem-type-VS
+Beschreibung: 
+
+---
+
+## ValueSet: DiPagDokumentArtDerArchivierungVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-dokument-artderarchivierung-vs
+Beschreibung: ValueSet für die Differenzierung von verschiedenen Arten von Markierungen eines Dokumentes
+
+---
+
+## ValueSet: DiPagParticipantRoleVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-participant-role-VS
+Beschreibung: Diese Codes enthalten Teilnehmer Rollen der Digitalen Patientenrechnung
+
+---
+
+## ValueSet: DiPagRechnungAbrechnungsartVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnung-abrechnungsart-vs
+Beschreibung: ValueSet zur Klassifizierung von Abrechnungsarten
+
+---
+
+## ValueSet: DiPagRechnungBehandlungsartVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnung-behandlungsart-vs
+Beschreibung: ValueSet zur Klassifizierung von Behandlungsarten
+Codes (http://terminology.hl7.org/CodeSystem/v3-ActCode): AMB: 
+
+---
+
+## ValueSet: DiPagRechnungMarkierungVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnung-markierung-vs
+Beschreibung: ValueSet für die Differenzierung von verschiedenen Arten von Markierungen eines Dokumentes
+
+---
+
+## ValueSet: DiPagRechnungSubmitModusVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnung-submit-modus-vs
+Beschreibung: ValueSet für die Differenzierung von der Verarbeitungsmodi für $erchnung-submit
+
+---
+
+## ValueSet: DiPagRechnungsartVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnungsart-vs
+Beschreibung: ValueSet zur Klassifizierung von Rechnungsarten
+
+---
+
+## ValueSet: DiPagRechnungspositionFaktorGruendeVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnungsposition-faktor-gruende-auspraegungen-VS
+Beschreibung: 
+
+---
+
+## ValueSet: DiPagRechnungspositionZusatzVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnungsposition-zusatz-VS
+Beschreibung: 
+
+---
+
+## ValueSet: DiPagRechnungsstatusVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnungsstatus-vs
+Beschreibung: 
+
+---
+
+## ValueSet: DiPagRestrictedMimeTypesInBinaryVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-restricted-mime-types-in-binary-vs
+Beschreibung: 
+Codes (urn:ietf:bcp:13): application/fhir+json: ; application/pdf: 
+
+---
+
+## ValueSet: DiPagSonstigesDokumentTypeVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-sonstigesdokument-type-vs
+Beschreibung: ValueSet zur Klassifizierung von weiteren Dokumenten
+
+---
+
+## ValueSet: DiPagTotalPriceComponentDeductionTypeVS
+URL: https://gematik.de/fhir/dipag/ValueSet/dipag-total-price-component-deduction-type-vs
+Beschreibung: 
+Codes (https://gematik.de/fhir/dipag/CodeSystem/dipag-total-price-component-type-cs): FestzuschussKasse: Festzuschuss Kasse; VorleistungKst: Vorleistungen anderer Kostenträger

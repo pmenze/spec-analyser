@@ -1,0 +1,918 @@
+### CapabilityStatement: CapabilityStatementFD
+Canonical: https://gematik.de/fhir/dipag/CapabilityStatement/DiPagCapabilityStatementFD
+Beschreibung: Dieses CapabilityStatement beschreibt alle Interaktionen, 
+  die ein DiPag-konformer Fachdienst unterstützen MUSS bzw. KANN.
+  Resource Patient: Operationen=['read', 'search-type'] | Suche=['_id', 'identifier', 'birthdate']
+  Resource DocumentReference: Operationen=['read', 'search-type'] | Suche=['_id', '_tag', 'subject', 'author', 'type', 'dipag-markierung', 'subject-display', 'author-display']
+  Resource AuditEvent: Operationen=['read', 'search-type'] | Suche=['_id', 'agent', 'date']
+  Resource Binary: Operationen=['read'] | Suche=[]
+
+---
+
+### CodeSystem: DiPagAbrechnungsDiagnoseUseCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-abrechnungs-diagnose-use-cs
+Codes: main-diagnosis: Hauptdiagnose
+
+---
+
+### CodeSystem: DiPagAttachmentFormatCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-attachment-format-cs
+Beschreibung: CodeSystem für die Abbildung von verschieden Formatinhalten eines Dokuments
+Codes: originaleRechnung: Das originale PDF der Rechnung | angereichertesPDF: Digitale Patientenrechnungs Dokument mit eingebetteten strukturierten Rechnungsinhalt | rechnungsinhalt: Strukturierter Rechnungsinhalt | rechnungsanhang: Rechnungsanhang
+
+---
+
+### CodeSystem: DiPagRechnungspositionTypeCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-chargeitem-type-cs
+Codes: GOÄ: Leistung nach Gebührenordnung GOÄ | GOZ: Leistung nach Gebührenordnung GOZ | EigenlaborleistungMaterial: Eigenlaborleistung/Material | Fremdlaborleistung: Fremdlaborleistung | SachkostenAuslagen: Sachkosten/Auslagen | WegegeldReiseentschaedigung: Wegegeld/Reiseentschädigung
+
+---
+
+### CodeSystem: DiPagDokumentArtDerArchivierungCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-dokument-artderarchivierung-cs
+Beschreibung: CodeSystem für die Differenzierung von verschiedenen Arten von Markierungen eines Dokumentes
+Codes: epa: ePA | persoenlich: Persönliche Ablage
+
+---
+
+### CodeSystem: DiPagOperationenCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-operationen-cs
+Codes: invoice-submit: Digitale Patientenrechnung_Submit | retrieve: Digitale Patientenrechnung_Retrieve | change-status: Digitale Patientenrechnung_ChangeStatus | process-flag: Digitale Patientenrechnung_ProcessFlag | erase: Digitale Patientenrechnung_Erase
+
+---
+
+### CodeSystem: DiPagParticipantRoleCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-participant-role-cs
+Codes: leistungserbringer: Leistungserbringer | forderungsinhaber: Forderungsinhaber
+
+---
+
+### CodeSystem: DiPagPropRestInterationsCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-prop-rest-interactions-cs
+Codes: create: Erstellen | read: Lesen | update: Aktualisieren | delete: Löschen
+
+---
+
+### CodeSystem: DiPagRechnungAbrechnungsartCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-abrechnungsart-cs
+Beschreibung: CodeSystem für die verschiedenen Abrechnungsarten innerhalb einer E-Rechnnung
+Codes: GOÄ: Gebührenordnung für Ärzte | GOZ: Gebührenordnung für Zahnärzte
+
+---
+
+### CodeSystem: DiPagRechnungIdentifierTypeCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-identifier-type-cs
+Codes: invoice: Rechnungsnummer | antragsreferenz: Antragsreferenz | ustid: Umsatzsteuer-ID Nummer (USt-ID-Nr)
+
+---
+
+### CodeSystem: DiPagRechnungMarkierungCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-markierung-cs
+Beschreibung: CodeSystem für die Differenzierung von verschiedenen Arten von Markierungen eines Dokumentes
+Codes: eingereicht-frontend: Eingereicht (per Frontend) | eingereicht-post: Eingereicht (per Post) | geteilt: Geteilt | abgerufen: Abgerufen durch Kostenträger | gelesen: Gelesen | bezahlt: Bezahlt | archiviert: Archiviert | persoenlich: Persönlich
+
+---
+
+### CodeSystem: DiPagRechnungsartCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsart-cs
+Beschreibung: CodeSystem für die verschiedenen Rechnungsarten innerhalb einer E-Rechnnung
+Codes: ABSCHLUSS: Abschlussrechnung | TEIL: Teilrechnung
+
+---
+
+### CodeSystem: DiPagRechnungspositionFaktorGruendeCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsposition-faktor-gruende-cs
+Codes: HV: Honorarvereinbarung | BT: Basistarif | ST: Standardtarif | NT: Notlagentarif | AB: Allgemeine Bestimmung
+
+---
+
+### CodeSystem: DiPagRechnungspositionZusatzCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsposition-zusatz-cs
+Codes: V: auf Verlangen erbrachte Leistung | F: Leistung zur Früherkennung | A: analoge Leistung
+
+---
+
+### CodeSystem: DiPagARechnungsstatusCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnungsstatus-cs
+Beschreibung: CodeSystem für die Abbildung von verschieden Status eines Rechnungungsdokuments
+Codes: offen: Offen | erledigt: Erledigt | papierkorb: Papierkorb
+
+---
+
+### CodeSystem: DiPagRechnungSubmitModusCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-submit-modus-cs
+Beschreibung: CodeSystem für die Differenzierung von der Verarbeitungsmodi für $erchnung-submit
+Codes: test: Test | normal: Normal
+
+---
+
+### CodeSystem: DiPagRechnungTypeCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-rechnung-type-cs
+Beschreibung: CodeSystem für die Differenzierung von verschiedenen Typen einer E-Rechnnung
+Codes: dipag: Digitale Patientenrechnung
+
+---
+
+### CodeSystem: DiPagTotalPriceComponentTypeCS
+Canonical: https://gematik.de/fhir/dipag/CodeSystem/dipag-total-price-component-type-cs
+Codes: SummeRechnungspositionen: Summe aller Rechnungspositionen | Minderung7GOZ: Minderungen nach §7 GOZ | Fremdlaborleistungen: Fremdlaborleistungen | Abzug: Übergeordnete Abzug-Kategorie
+
+---
+
+### OperationDefinition: DiPagChangeStatus
+Canonical: https://gematik.de/fhir/dipag/OperationDefinition/ChangeStatus
+Operation: $change-status | System=False | Instance=True
+Parameter: tag (in, code), meta (out, Meta)
+
+---
+
+### OperationDefinition: DiPagErase
+Canonical: https://gematik.de/fhir/dipag/OperationDefinition/Erase
+Operation: $erase | System=False | Instance=True
+
+---
+
+### OperationDefinition: DiPagProcessFlag
+Canonical: https://gematik.de/fhir/dipag/OperationDefinition/ProcessFlag
+Operation: $process-flag | System=False | Instance=True
+Parameter: markierung (in, Coding), zeitpunkt (in, dateTime), details (in, string), gelesen (in, boolean), artDerArchivierung (in, Coding), meta (out, Meta)
+
+---
+
+### OperationDefinition: DiPagRetrieve
+Canonical: https://gematik.de/fhir/dipag/OperationDefinition/Retrieve
+Operation: $retrieve | System=False | Instance=False
+Parameter: token (in, string), pdf (in, boolean), strukturierterRechnungsinhalt (in, boolean), originaleRechnung (in, boolean), dokument (out, DocumentReference), dokument.pdf (out, Binary), dokument.strukturierteRechnungsinhalte (out, Binary), dokument.originaleRechnung (out, Binary)
+
+---
+
+### OperationDefinition: DiPagSubmit
+Canonical: https://gematik.de/fhir/dipag/OperationDefinition/Submit
+Operation: $invoice-submit | System=False | Instance=True
+Parameter: rechnung (in, DocumentReference), anhang (in, DocumentReference), modus (in, code), angereichertesPDF (in, boolean), token (out, ), warnungen (out, OperationOutcome)
+
+---
+
+### SearchParameter: DiPagDocRefAuthorDisplay
+Canonical: https://gematik.de/fhir/dipag/SearchParameter/dipag-docRef-author-display
+Beschreibung: Ein SearchParameter auf der Ressource DocumentReference, der die Suche nach dem Text in author.display ermöglicht.
+Type: string | Expression: DocumentReference.author.display
+
+---
+
+### SearchParameter: DiPagDocRefSubjectDisplay
+Canonical: https://gematik.de/fhir/dipag/SearchParameter/dipag-docRef-subject-display
+Beschreibung: Ein SearchParameter auf der Ressource DocumentReference, der die Suche nach dem Text in subject.display ermöglicht.
+Type: string | Expression: DocumentReference.subject.display
+
+---
+
+### SearchParameter: DiPagMakierung
+Canonical: https://gematik.de/fhir/dipag/SearchParameter/dipag-markierung
+Beschreibung: Ein SearchParameter auf der Ressource DocumentReference, der die Suche nach einer manuellen Markierung ermöglicht.
+Type: token | Expression: DocumentReference.extension('https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsstatus').value
+
+---
+
+### StructureDefinition: DiPagAbrechnungsDiagnoseProzedur
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/DiPagAbrechnungsDiagnoseProzedur
+Beschreibung: Diese Extension erlaubt es einer Invoice Diagnosen oder Prozeduren, incl. Qualifier wie bspw: "Primär-DRG" zuzuordnen. Dies ermöglicht unter anderem das Zuordnen von Haupt- und Nebendiagnosen zu einem Account zum Zweck der DRG Erstellung.
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Kardinalitäten (Diff):
+  Extension.extension: 1..None
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.extension: 1..*
+  Extension.extension.extension: None..0
+  Extension.value[x]: None..0
+
+---
+
+### StructureDefinition: DiPagAbrechnungsDiagnoseProzedurFreitext
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/DiPagAbrechnungsDiagnoseProzedurFreitext
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: DiPagAbzugKassenanteil
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-abzug-kassenanteil
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Must-Support (4): Extension.value[x].value, Extension.value[x].unit, Extension.value[x].system, Extension.value[x].code
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+  Extension.value[x]: 1..None
+  Extension.value[x].value: 1..None
+  Extension.value[x].unit: 1..None
+  Extension.value[x].system: 1..None
+  Extension.value[x].code: 1..None
+
+---
+
+### StructureDefinition: DiPagBehandlungsart
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-behandlungsart
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: DiPagDocRefFachrichtung
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-fachrichtung
+Beschreibung: Extension zur Angabe der Fachrichtung zur Steuerung des Abrechungsworkflows
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Must-Support (1): Extension.value[x]
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+  Extension.value[x]: 1..None
+
+---
+
+### StructureDefinition: DiPagDocRefLeistungsart
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-leistungsart
+Beschreibung: Extension zur Angabe einer Leistungsart
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Must-Support (1): Extension.value[x]
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+  Extension.value[x]: 1..None
+
+---
+
+### StructureDefinition: DiPagDocRefSignature
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-docref-signature
+Beschreibung: Extension zur Abbildung einer Digitalen Signatur über die Rechnungsrepräsentation, sowie den strukturierten Rechnungsinhalten
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Must-Support (1): Extension.value[x]
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+  Extension.value[x]: 1..None
+
+---
+
+### StructureDefinition: DiPagDocumentReferenceGesamtbetrag
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-gesamtbetrag
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Must-Support (1): Extension.value[x]
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+  Extension.value[x]: 1..None
+
+---
+
+### StructureDefinition: DiPagDocumentReferenceMarkierung
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-markierung
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Fehler-Constraints:
+  Extension: Details zum Gelesen-Status können nur angegeben werden wenn die Markierung vom Typ 'Gelesen' ist
+  Extension: Details zur Art der Archivierung können nur angegeben werden wenn die Markierung vom Typ 'Archiviert' ist
+  Extension: Details zu Status mit Kostenträger-Referenz können nur angegeben werden wenn die Markierung vom Typ 'eingereicht-frontend', eingereicht-post, 'geteilt' oder 'abgerufen' ist
+Kardinalitäten (Diff):
+  Extension.extension: 1..None
+  Extension.extension: 1..1
+  Extension.extension.extension: None..0
+  Extension.extension.value[x]: 1..None
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.extension.value[x]: 1..None
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.extension.value[x]: 1..None
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.extension.value[x]: 1..None
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.extension.value[x]: 1..None
+  Extension.value[x]: None..0
+
+---
+
+### StructureDefinition: DiPagDocumentReferenceRechnungsdatum
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-rechnungsdatum
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Must-Support (1): Extension.value[x]
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+  Extension.value[x]: 1..None
+
+---
+
+### StructureDefinition: DiPagDocumentReferenceZahlungszieldatum
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-documentreference-zahlungszieldatum
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Must-Support (1): Extension.value[x]
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+  Extension.value[x]: 1..None
+
+---
+
+### StructureDefinition: DiPagDokumentenmetadaten
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-dokumentenmetadaten
+Basis: http://hl7.org/fhir/StructureDefinition/DocumentReference | Kind: resource | Status: active
+Must-Support (58): DocumentReference.meta.extension, DocumentReference.meta.extension, DocumentReference.meta.tag, DocumentReference.meta.tag, DocumentReference.meta.tag.system, DocumentReference.meta.tag.code, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.identifier, DocumentReference.identifier.system, DocumentReference.identifier.value, DocumentReference.status, DocumentReference.type, DocumentReference.type.coding, DocumentReference.type.coding.system, DocumentReference.type.coding.code, DocumentReference.type.coding.display, DocumentReference.type.coding, DocumentReference.subject, DocumentReference.subject.display, DocumentReference.author, DocumentReference.author.identifier, DocumentReference.author.display, DocumentReference.description, DocumentReference.content, DocumentReference.content, DocumentReference.content.attachment, DocumentReference.content.attachment.contentType, DocumentReference.content.attachment.data, DocumentReference.content.attachment.url, DocumentReference.content.format, DocumentReference.content, DocumentReference.content.attachment, DocumentReference.content.attachment.contentType, DocumentReference.content.attachment.url, DocumentReference.content.format, DocumentReference.content, DocumentReference.content.attachment, DocumentReference.content.attachment.contentType, DocumentReference.content.attachment.data, DocumentReference.content.attachment.url, DocumentReference.content.format, DocumentReference.content, DocumentReference.content.attachment, DocumentReference.content.attachment.contentType, DocumentReference.content.attachment.data, DocumentReference.content.attachment.url, DocumentReference.content.format, DocumentReference.context, DocumentReference.context.related, DocumentReference.context.related, DocumentReference.context.related
+Fehler-Constraints:
+  DocumentReference: Eine Signature muss vorhanden sein, falls es sich bei der DocumentReference um eine Rechnung handelt.
+  DocumentReference: Ein Dokument kann entweder ein Anhang enthalten oder ein Rechnungsdokument inkl. strukturierten Rechnungsinhalten.
+Kardinalitäten (Diff):
+  DocumentReference.meta.extension: 0..*
+  DocumentReference.meta.tag: 0..1
+  DocumentReference.meta.tag.system: 1..None
+  DocumentReference.meta.tag.code: 1..None
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.identifier: 1..None
+  DocumentReference.identifier.system: 1..None
+  DocumentReference.identifier.value: 1..None
+  DocumentReference.type: 1..None
+  DocumentReference.type.coding: 1..None
+  DocumentReference.type.coding: 0..1
+  DocumentReference.type.coding.system: 1..None
+  DocumentReference.type.coding.code: 1..None
+  DocumentReference.type.coding.display: 1..None
+  DocumentReference.type.coding: 0..1
+  DocumentReference.subject: 1..None
+  DocumentReference.subject.display: 1..None
+  DocumentReference.author.identifier: 1..None
+  DocumentReference.author.display: 1..None
+  DocumentReference.description: 1..None
+  DocumentReference.content: 0..1
+  DocumentReference.content.attachment.contentType: 1..None
+  DocumentReference.content.attachment.data: 1..None
+  DocumentReference.content.format: 1..None
+
+---
+
+### StructureDefinition: DiPagDokumentenmetadatenEingang
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-dokumentenmetadaten-eingang
+Basis: http://hl7.org/fhir/StructureDefinition/DocumentReference | Kind: resource | Status: active
+Must-Support (34): DocumentReference.meta.extension, DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.identifier, DocumentReference.identifier.system, DocumentReference.identifier.value, DocumentReference.status, DocumentReference.type, DocumentReference.type.coding, DocumentReference.type.coding.system, DocumentReference.type.coding.code, DocumentReference.type.coding.display, DocumentReference.type.coding, DocumentReference.subject, DocumentReference.subject.display, DocumentReference.description, DocumentReference.content, DocumentReference.content, DocumentReference.content.attachment, DocumentReference.content.attachment.contentType, DocumentReference.content.attachment.data, DocumentReference.content.format, DocumentReference.content, DocumentReference.content.attachment, DocumentReference.content.attachment.contentType, DocumentReference.content.attachment.data, DocumentReference.content.format, DocumentReference.content, DocumentReference.content.attachment, DocumentReference.content.attachment.contentType, DocumentReference.content.attachment.data, DocumentReference.content.format
+Fehler-Constraints:
+  DocumentReference: Ein Dokument kann entweder ein Anhang enthalten oder ein Rechnungsdokument inkl. strukturierten Rechnungsinhalten.
+Kardinalitäten (Diff):
+  DocumentReference.meta.extension: 0..*
+  DocumentReference.identifier: 1..None
+  DocumentReference.identifier.system: 1..None
+  DocumentReference.identifier.value: 1..None
+  DocumentReference.type: 1..None
+  DocumentReference.type.coding: 1..None
+  DocumentReference.type.coding: 0..1
+  DocumentReference.type.coding.system: 1..None
+  DocumentReference.type.coding.code: 1..None
+  DocumentReference.type.coding.display: 1..None
+  DocumentReference.type.coding: 0..1
+  DocumentReference.subject: 1..None
+  DocumentReference.subject.display: 1..None
+  DocumentReference.description: 1..None
+  DocumentReference.content: 0..1
+  DocumentReference.content.attachment.contentType: 1..None
+  DocumentReference.content.attachment.data: 1..None
+  DocumentReference.content.attachment.url: None..0
+  DocumentReference.content.format: 1..None
+  DocumentReference.content: 0..1
+  DocumentReference.content.attachment.contentType: 1..None
+  DocumentReference.content.attachment.data: 1..None
+  DocumentReference.content.attachment.url: None..0
+  DocumentReference.content.format: 1..None
+  DocumentReference.content: 0..1
+  DocumentReference.content.attachment.contentType: 1..None
+  DocumentReference.content.attachment.data: 1..None
+  DocumentReference.content.attachment.url: None..0
+  DocumentReference.content.format: 1..None
+
+---
+
+### StructureDefinition: DiPagDokumentenmetadatenIntern
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-dokumentenmetadaten-intern
+Basis: http://hl7.org/fhir/StructureDefinition/DocumentReference | Kind: resource | Status: active
+Must-Support (118): DocumentReference.meta.extension, DocumentReference.meta.extension, DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension, DocumentReference.meta.extension.extension.value[x], DocumentReference.meta.extension.extension.value[x].identifier, DocumentReference.meta.extension.extension.value[x].display, DocumentReference.meta.tag, DocumentReference.meta.tag, DocumentReference.meta.tag.system, DocumentReference.meta.tag.code, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension.value[x].type, DocumentReference.extension.value[x].when, DocumentReference.extension.value[x].who, DocumentReference.extension.value[x].who.identifier, DocumentReference.extension.value[x].who.identifier.system, DocumentReference.extension.value[x].who.identifier.value, DocumentReference.extension.value[x].targetFormat, DocumentReference.extension.value[x].sigFormat, DocumentReference.extension.value[x].data, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.extension, DocumentReference.identifier, DocumentReference.identifier.system, DocumentReference.identifier.value, DocumentReference.status, DocumentReference.type, DocumentReference.type.coding, DocumentReference.type.coding.system, DocumentReference.type.coding.code, DocumentReference.type.coding.display, DocumentReference.type.coding, DocumentReference.subject, DocumentReference.subject.display, DocumentReference.author, DocumentReference.author.identifier, DocumentReference.author.display, DocumentReference.description, DocumentReference.content, DocumentReference.content, DocumentReference.content.attachment, DocumentReference.content.attachment.extension, DocumentReference.content.attachment.extension.value[x].type, DocumentReference.content.attachment.extension.value[x].when, DocumentReference.content.attachment.extension.value[x].who, DocumentReference.content.attachment.extension.value[x].who.identifier, DocumentReference.content.attachment.extension.value[x].who.identifier.system, DocumentReference.content.attachment.extension.value[x].who.identifier.value, DocumentReference.content.attachment.extension.value[x].targetFormat, DocumentReference.content.attachment.extension.value[x].sigFormat, DocumentReference.content.attachment.extension.value[x].data, DocumentReference.content.attachment.contentType, DocumentReference.content.attachment.url, DocumentReference.content.format, DocumentReference.content, DocumentReference.content.attachment, DocumentReference.content.attachment.extension, DocumentReference.content.attachment.extension.value[x].type, DocumentReference.content.attachment.extension.value[x].when, DocumentReference.content.attachment.extension.value[x].who, DocumentReference.content.attachment.extension.value[x].who.identifier, DocumentReference.content.attachment.extension.value[x].who.identifier.system, DocumentReference.content.attachment.extension.value[x].who.identifier.value, DocumentReference.content.attachment.extension.value[x].targetFormat, DocumentReference.content.attachment.extension.value[x].sigFormat, DocumentReference.content.attachment.extension.value[x].data, DocumentReference.content.attachment.contentType, DocumentReference.content.attachment.url, DocumentReference.content.format, DocumentReference.content, DocumentReference.content.attachment, DocumentReference.content.attachment.extension, DocumentReference.content.attachment.extension.value[x].type, DocumentReference.content.attachment.extension.value[x].when, DocumentReference.content.attachment.extension.value[x].who, DocumentReference.content.attachment.extension.value[x].who.identifier, DocumentReference.content.attachment.extension.value[x].who.identifier.system, DocumentReference.content.attachment.extension.value[x].who.identifier.value, DocumentReference.content.attachment.extension.value[x].targetFormat, DocumentReference.content.attachment.extension.value[x].sigFormat, DocumentReference.content.attachment.extension.value[x].data, DocumentReference.content.attachment.contentType, DocumentReference.content.attachment.url, DocumentReference.content.format, DocumentReference.content, DocumentReference.content.attachment, DocumentReference.content.attachment.extension, DocumentReference.content.attachment.extension.value[x].type, DocumentReference.content.attachment.extension.value[x].when, DocumentReference.content.attachment.extension.value[x].who, DocumentReference.content.attachment.extension.value[x].who.identifier, DocumentReference.content.attachment.extension.value[x].who.identifier.system, DocumentReference.content.attachment.extension.value[x].who.identifier.value, DocumentReference.content.attachment.extension.value[x].targetFormat, DocumentReference.content.attachment.extension.value[x].sigFormat, DocumentReference.content.attachment.extension.value[x].data, DocumentReference.content.attachment.contentType, DocumentReference.content.attachment.url, DocumentReference.content.format, DocumentReference.context, DocumentReference.context.related, DocumentReference.context.related, DocumentReference.context.related
+Kardinalitäten (Diff):
+  DocumentReference.meta.extension: 0..*
+  DocumentReference.meta.tag: 0..1
+  DocumentReference.meta.tag.system: 1..None
+  DocumentReference.meta.tag.code: 1..None
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.extension: 0..1
+  DocumentReference.identifier: 1..None
+  DocumentReference.identifier.system: 1..None
+  DocumentReference.identifier.value: 1..None
+  DocumentReference.type: 1..None
+  DocumentReference.type.coding: 1..None
+  DocumentReference.type.coding: 0..1
+  DocumentReference.type.coding.system: 1..None
+  DocumentReference.type.coding.code: 1..None
+  DocumentReference.type.coding.display: 1..None
+  DocumentReference.type.coding: 0..1
+  DocumentReference.subject: 1..None
+  DocumentReference.subject.display: 1..None
+  DocumentReference.author.identifier: 1..None
+  DocumentReference.author.display: 1..None
+  DocumentReference.description: 1..None
+  DocumentReference.content: 0..1
+  DocumentReference.content.attachment.extension: 0..1
+  DocumentReference.content.attachment.contentType: 1..None
+  DocumentReference.content.attachment.data: None..0
+
+---
+
+### StructureDefinition: DiPagFachrichtung
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-fachrichtung
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: DiPagInstitution
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-institution
+Basis: http://hl7.org/fhir/StructureDefinition/Organization | Kind: resource | Status: active
+Must-Support (44): Organization.identifier, Organization.identifier, Organization.identifier.type, Organization.identifier.system, Organization.identifier.value, Organization.identifier, Organization.identifier.type, Organization.identifier.system, Organization.identifier.value, Organization.identifier, Organization.identifier.type, Organization.identifier.system, Organization.identifier.value, Organization.identifier, Organization.identifier.type, Organization.identifier.system, Organization.identifier.value, Organization.identifier, Organization.identifier.type, Organization.identifier.value, Organization.type.coding.system, Organization.type.coding.code, Organization.name, Organization.telecom, Organization.telecom, Organization.telecom.system, Organization.telecom.value, Organization.address, Organization.address, Organization.address.type, Organization.address.line, Organization.address.line.extension, Organization.address.line.extension, Organization.address.line.extension, Organization.address.city, Organization.address.postalCode, Organization.address.country, Organization.address, Organization.address.type, Organization.address.line, Organization.address.line.extension, Organization.address.city, Organization.address.postalCode, Organization.address.country
+Kardinalitäten (Diff):
+  Organization.identifier: 0..1
+  Organization.identifier.type: 1..None
+  Organization.identifier: 0..1
+  Organization.identifier.type: 1..None
+  Organization.identifier: 0..1
+  Organization.identifier.type: 1..None
+  Organization.identifier: 0..1
+  Organization.identifier.type: 1..None
+  Organization.identifier: 0..1
+  Organization.identifier.type: 1..None
+  Organization.identifier.value: 1..None
+  Organization.type.coding.system: 1..None
+  Organization.type.coding.code: 1..None
+  Organization.telecom: 0..*
+  Organization.telecom.system: 1..None
+  Organization.address: 0..*
+  Organization.address.line.extension: None..0
+  Organization.address: 0..*
+  Organization.address.line.extension: None..0
+  Organization.address.line.extension: None..0
+  Organization.address.line.extension: None..0
+
+---
+
+### StructureDefinition: DiPagInvoiceBasedOn
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/DiPagInvoiceBasedOn
+Beschreibung: Fügt die Extension basedOn hinzu, die es in R4 bereits für Invoice gab (https://hl7.org/fhir/R4/extension-event-basedon.html) leider im aktuellen Extension Pack aber nicht mehr den Context Invoice hat.
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: DiPagInvoiceReplaces
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/DiPagInvoiceReplaces
+Beschreibung: Fügt die Extension replaces hinzu, die es in R4 bereits für Invoice gab (https://hl7.org/fhir/R4/extension-request-replaces.html) leider im aktuellen Extension Pack aber nicht mehr den Context Invoice hat.
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: DiPagNutzungsprotokoll
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-nutzungsprotokoll
+Basis: http://hl7.org/fhir/StructureDefinition/AuditEvent | Kind: resource | Status: active
+Must-Support (21): AuditEvent.type, AuditEvent.subtype, AuditEvent.action, AuditEvent.recorded, AuditEvent.outcome, AuditEvent.agent, AuditEvent.agent.type, AuditEvent.agent.who, AuditEvent.agent.who.identifier, AuditEvent.agent.who.display, AuditEvent.agent.requestor, AuditEvent.source.observer.display, AuditEvent.entity, AuditEvent.entity.what, AuditEvent.entity.what.display, AuditEvent.entity.name, AuditEvent.entity.description, AuditEvent.entity, AuditEvent.entity.what.identifier.type, AuditEvent.entity.what.identifier.system, AuditEvent.entity.what.identifier.value
+Kardinalitäten (Diff):
+  AuditEvent.agent.type: 1..None
+  AuditEvent.agent.who.display: 1..None
+  AuditEvent.entity: 0..1
+  AuditEvent.entity.what.type: 1..None
+  AuditEvent.entity.what.identifier.type: 1..None
+
+---
+
+### StructureDefinition: DiPagPatient
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-patient
+Basis: http://hl7.org/fhir/StructureDefinition/Patient | Kind: resource | Status: active
+Must-Support (38): Patient.identifier, Patient.identifier, Patient.identifier.type, Patient.identifier.system, Patient.identifier.value, Patient.identifier.assigner, Patient.identifier.assigner.identifier, Patient.identifier.assigner.identifier.type, Patient.identifier.assigner.identifier.system, Patient.identifier.assigner.identifier.value, Patient.name, Patient.name.use, Patient.name.text, Patient.name.family, Patient.name.family.extension, Patient.name.family.extension, Patient.name.family.extension, Patient.name.given, Patient.name.prefix, Patient.name.prefix.extension, Patient.birthDate, Patient.address, Patient.address, Patient.address.type, Patient.address.line, Patient.address.line.extension, Patient.address.line.extension, Patient.address.line.extension, Patient.address.city, Patient.address.postalCode, Patient.address.country, Patient.address, Patient.address.type, Patient.address.line, Patient.address.line.extension, Patient.address.city, Patient.address.postalCode, Patient.address.country
+Kardinalitäten (Diff):
+  Patient.identifier: 0..1
+  Patient.identifier.type: 1..None
+  Patient.identifier.assigner.identifier.type: 1..None
+  Patient.address: 0..*
+  Patient.address.line.extension: None..0
+  Patient.address: 0..*
+  Patient.address.line.extension: None..0
+  Patient.address.line.extension: None..0
+  Patient.address.line.extension: None..0
+
+---
+
+### StructureDefinition: DiPagPerson
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-person
+Beschreibung: Das Profil DiPagPerson wird in für die Rolle 'Behandelnder Leistungserbringer' oder 'Abweichender Forderungsinhaber' verwendet.
+Basis: http://hl7.org/fhir/StructureDefinition/Practitioner | Kind: resource | Status: active
+Must-Support (41): Practitioner.identifier, Practitioner.identifier, Practitioner.identifier.type, Practitioner.identifier.system, Practitioner.identifier.value, Practitioner.identifier, Practitioner.identifier.type, Practitioner.identifier.value, Practitioner.name, Practitioner.name.use, Practitioner.name.text, Practitioner.name.family, Practitioner.name.family.extension, Practitioner.name.family.extension, Practitioner.name.family.extension, Practitioner.name.given, Practitioner.name.prefix, Practitioner.name.prefix.extension, Practitioner.telecom, Practitioner.telecom, Practitioner.telecom.system, Practitioner.telecom.value, Practitioner.address, Practitioner.address, Practitioner.address.type, Practitioner.address.line, Practitioner.address.line.extension, Practitioner.address.line.extension, Practitioner.address.line.extension, Practitioner.address.city, Practitioner.address.postalCode, Practitioner.address.country, Practitioner.address, Practitioner.address.type, Practitioner.address.line, Practitioner.address.line.extension, Practitioner.address.city, Practitioner.address.postalCode, Practitioner.address.country, Practitioner.qualification.code.coding.system, Practitioner.qualification.code.coding.code
+Kardinalitäten (Diff):
+  Practitioner.identifier: 0..1
+  Practitioner.identifier.type: 1..None
+  Practitioner.identifier: 0..1
+  Practitioner.identifier.type: 1..None
+  Practitioner.identifier.value: 1..None
+  Practitioner.telecom: 0..*
+  Practitioner.telecom.system: 1..None
+  Practitioner.address: 0..*
+  Practitioner.address.line.extension: None..0
+  Practitioner.address: 0..*
+  Practitioner.address.line.extension: None..0
+  Practitioner.address.line.extension: None..0
+  Practitioner.address.line.extension: None..0
+  Practitioner.qualification.code.coding.system: 1..None
+  Practitioner.qualification.code.coding.code: 1..None
+
+---
+
+### StructureDefinition: DiPagRechnung
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnung
+Basis: http://hl7.org/fhir/StructureDefinition/Invoice | Kind: resource | Status: active
+Must-Support (99): Invoice.extension, Invoice.extension.value[x], Invoice.extension.value[x].start, Invoice.extension.value[x].end, Invoice.extension.value[x], Invoice.extension, Invoice.extension.extension.value[x], Invoice.extension.extension.value[x], Invoice.extension, Invoice.extension.value[x], Invoice.extension, Invoice.extension.value[x], Invoice.extension.value[x].system, Invoice.extension.value[x].code, Invoice.extension, Invoice.extension.value[x], Invoice.extension.value[x].system, Invoice.extension.value[x].code, Invoice.extension, Invoice.extension.value[x], Invoice.extension, Invoice.extension.value[x], Invoice.extension.value[x].system, Invoice.extension.value[x].value, Invoice.extension, Invoice.extension.value[x], Invoice.extension.value[x].type, Invoice.extension.value[x].system, Invoice.extension.value[x].value, Invoice.identifier, Invoice.identifier, Invoice.identifier.type, Invoice.identifier.system, Invoice.identifier.value, Invoice.status, Invoice.type, Invoice.type.coding, Invoice.type.coding, Invoice.type.coding.extension, Invoice.type.coding.extension.value[x], Invoice.type.coding.system, Invoice.type.coding.code, Invoice.type.coding, Invoice.type.coding.system, Invoice.type.coding.code, Invoice.subject, Invoice.subject.reference, Invoice.recipient, Invoice.recipient.reference, Invoice.recipient.identifier, Invoice.recipient.display, Invoice.date, Invoice.participant, Invoice.participant.role, Invoice.participant, Invoice.participant, Invoice.issuer, Invoice.issuer.reference, Invoice.lineItem, Invoice.lineItem.sequence, Invoice.lineItem.chargeItem[x], Invoice.lineItem.priceComponent, Invoice.lineItem.priceComponent, Invoice.lineItem.priceComponent.type, Invoice.lineItem.priceComponent.amount, Invoice.lineItem.priceComponent, Invoice.lineItem.priceComponent.type, Invoice.lineItem.priceComponent.amount, Invoice.totalPriceComponent, Invoice.totalPriceComponent, Invoice.totalPriceComponent.type, Invoice.totalPriceComponent.code, Invoice.totalPriceComponent.amount, Invoice.totalPriceComponent.amount.value, Invoice.totalPriceComponent.amount.currency, Invoice.totalPriceComponent, Invoice.totalPriceComponent.type, Invoice.totalPriceComponent.code, Invoice.totalPriceComponent.amount, Invoice.totalPriceComponent.amount.value, Invoice.totalPriceComponent.amount.currency, Invoice.totalPriceComponent, Invoice.totalPriceComponent.type, Invoice.totalPriceComponent.code, Invoice.totalPriceComponent.amount, Invoice.totalPriceComponent.amount.value, Invoice.totalPriceComponent.amount.currency, Invoice.totalPriceComponent, Invoice.totalPriceComponent.extension, Invoice.totalPriceComponent.type, Invoice.totalPriceComponent.code, Invoice.totalPriceComponent.amount, Invoice.totalPriceComponent.amount.value, Invoice.totalPriceComponent.amount.currency, Invoice.totalNet, Invoice.totalGross, Invoice.paymentTerms, Invoice.paymentTerms.extension, Invoice.note
+Kardinalitäten (Diff):
+  Invoice.extension: 2..None
+  Invoice.extension: 0..1
+  Invoice.extension.value[x]: 0..1
+  Invoice.extension.value[x]: 0..1
+  Invoice.extension: 0..*
+  Invoice.extension: 0..1
+  Invoice.extension.value[x]: 1..None
+  Invoice.extension: 1..1
+  Invoice.extension.value[x]: 1..None
+  Invoice.extension.value[x].system: 1..None
+  Invoice.extension.value[x].code: 1..None
+  Invoice.extension: 1..1
+  Invoice.extension.value[x]: 1..None
+  Invoice.extension.value[x].system: 1..None
+  Invoice.extension.value[x].code: 1..None
+  Invoice.extension: 0..1
+  Invoice.extension.value[x]: 1..None
+  Invoice.extension: 0..1
+  Invoice.extension.value[x].system: 1..None
+  Invoice.extension.value[x].value: 1..None
+  Invoice.extension: 0..1
+  Invoice.extension.value[x]: 1..None
+  Invoice.extension.value[x].type: 1..None
+  Invoice.extension.value[x].system: 1..None
+  Invoice.extension.value[x].value: 1..None
+  Invoice.identifier: 1..None
+  Invoice.identifier: 1..1
+  Invoice.identifier.type: 1..None
+  Invoice.identifier.system: 1..None
+  Invoice.identifier.value: 1..None
+
+---
+
+### StructureDefinition: DiPagRechnungsBundle
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsbundle
+Beschreibung: Dieses Profil stellt das collection-Bundle dar, mit welchem die strukturierten Rechnungsinhalte zusammengefasst und als base64-kodiertes Binary in der DocumentReference referenziert werden.
+Basis: http://hl7.org/fhir/StructureDefinition/Bundle | Kind: resource | Status: active
+Must-Support (4): Bundle.type, Bundle.timestamp, Bundle.entry, Bundle.entry.resource
+
+---
+
+### StructureDefinition: DiPagRechnungsdiagnose
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsdiagnose
+Basis: http://hl7.org/fhir/StructureDefinition/Condition | Kind: resource | Status: active
+Must-Support (13): Condition.code, Condition.code.coding, Condition.code.coding, Condition.code.coding.extension, Condition.code.coding.extension.value[x], Condition.code.coding.extension.value[x].system, Condition.code.coding.extension.value[x].code, Condition.code.coding.system, Condition.code.coding.code, Condition.code.coding.display, Condition.subject, Condition.subject.reference, Condition.onset[x]
+Kardinalitäten (Diff):
+  Condition.code.coding: 0..1
+  Condition.subject.reference: 1..None
+
+---
+
+### StructureDefinition: DiPagRechnungsdokument
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsdokument
+Basis: http://hl7.org/fhir/StructureDefinition/Binary | Kind: resource | Status: active
+Must-Support (2): Binary.contentType, Binary.data
+Kardinalitäten (Diff):
+  Binary.data: 1..None
+
+---
+
+### StructureDefinition: DiPagRechnungsposition
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsposition
+Basis: http://hl7.org/fhir/StructureDefinition/ChargeItem | Kind: resource | Status: active
+Must-Support (86): ChargeItem.extension, ChargeItem.extension.value[x], ChargeItem.extension.value[x].system, ChargeItem.extension.value[x].code, ChargeItem.extension, ChargeItem.extension.value[x], ChargeItem.extension.value[x].system, ChargeItem.extension.value[x].code, ChargeItem.extension, ChargeItem.extension.extension, ChargeItem.extension.extension.extension, ChargeItem.extension.extension.extension.value[x], ChargeItem.extension.extension.extension.value[x].value, ChargeItem.extension.extension.extension.value[x].unit, ChargeItem.extension.extension.extension.value[x].system, ChargeItem.extension.extension.extension.value[x].code, ChargeItem.extension.extension.extension, ChargeItem.extension.extension.extension.value[x], ChargeItem.extension.extension, ChargeItem.extension.extension.extension, ChargeItem.extension.extension.extension.value[x], ChargeItem.extension.extension.extension.value[x].value, ChargeItem.extension.extension.extension.value[x].unit, ChargeItem.extension.extension.extension.value[x].system, ChargeItem.extension.extension.extension.value[x].code, ChargeItem.extension.extension.extension, ChargeItem.extension.extension.extension.value[x], ChargeItem.extension.extension.extension.value[x].value, ChargeItem.extension.extension.extension.value[x].unit, ChargeItem.extension.extension.extension.value[x].system, ChargeItem.extension.extension.extension.value[x].code, ChargeItem.extension.extension.extension, ChargeItem.extension.extension.extension.value[x], ChargeItem.extension.extension.extension.value[x].value, ChargeItem.extension.extension.extension.value[x].currency, ChargeItem.extension.extension.extension, ChargeItem.extension.extension.extension.value[x], ChargeItem.extension, ChargeItem.extension.extension, ChargeItem.extension.extension.value[x], ChargeItem.extension.extension.value[x].value, ChargeItem.extension.extension.value[x].currency, ChargeItem.extension.extension, ChargeItem.extension.extension.extension.value[x], ChargeItem.extension.extension.extension, ChargeItem.extension.extension.extension.value[x], ChargeItem.extension.extension, ChargeItem.extension.extension.value[x], ChargeItem.extension.extension.value[x].value, ChargeItem.extension.extension.value[x].unit, ChargeItem.extension.extension.value[x].system, ChargeItem.extension.extension.value[x].code, ChargeItem.extension, ChargeItem.extension.value[x], ChargeItem.status, ChargeItem.code, ChargeItem.code.coding, ChargeItem.code.coding, ChargeItem.code.coding.system, ChargeItem.code.coding.code, ChargeItem.code.coding.display, ChargeItem.code.coding, ChargeItem.code.coding.system, ChargeItem.code.coding.code, ChargeItem.code.coding.display, ChargeItem.code.text, ChargeItem.subject, ChargeItem.subject.reference, ChargeItem.occurrence[x], ChargeItem.occurrence[x].start, ChargeItem.occurrence[x].end, ChargeItem.performer, ChargeItem.performer.actor, ChargeItem.quantity, ChargeItem.quantity.value, ChargeItem.quantity.unit, ChargeItem.quantity.system, ChargeItem.quantity.code, ChargeItem.bodysite, ChargeItem.bodysite.extension, ChargeItem.bodysite.extension.value[x], ChargeItem.reason, ChargeItem.reason.text, ChargeItem.product[x], ChargeItem.product[x].coding, ChargeItem.product[x].text
+Kardinalitäten (Diff):
+  ChargeItem.extension: 1..None
+  ChargeItem.extension: 1..1
+  ChargeItem.extension.value[x]: 1..None
+  ChargeItem.extension.value[x].system: 1..None
+  ChargeItem.extension.value[x].code: 1..None
+  ChargeItem.extension: 0..1
+  ChargeItem.extension.value[x].system: 1..None
+  ChargeItem.extension.value[x].code: 1..None
+  ChargeItem.extension: 0..1
+  ChargeItem.extension.extension.extension.value[x].value: 1..None
+  ChargeItem.extension.extension.extension.value[x].unit: 1..None
+  ChargeItem.extension.extension.extension.value[x].system: 1..None
+  ChargeItem.extension.extension.extension.value[x].code: 1..None
+  ChargeItem.extension.extension.extension.value[x].value: 1..None
+  ChargeItem.extension.extension.extension.value[x].unit: 1..None
+  ChargeItem.extension.extension.extension.value[x].system: 1..None
+  ChargeItem.extension.extension.extension.value[x].code: 1..None
+  ChargeItem.extension.extension.extension.value[x].value: 1..None
+  ChargeItem.extension.extension.extension.value[x].unit: 1..None
+  ChargeItem.extension.extension.extension.value[x].system: 1..None
+  ChargeItem.extension.extension.extension.value[x].code: 1..None
+  ChargeItem.extension.extension.extension.value[x].value: 1..None
+  ChargeItem.extension.extension.extension.value[x].currency: 1..None
+  ChargeItem.extension.extension.extension.value[x]: 1..None
+  ChargeItem.extension: 0..1
+  ChargeItem.extension.extension.value[x].value: 1..None
+  ChargeItem.extension.extension.value[x].currency: 1..None
+  ChargeItem.extension.extension.value[x].value: 1..None
+  ChargeItem.extension.extension.value[x].unit: 1..None
+  ChargeItem.extension.extension.value[x].system: 1..None
+
+---
+
+### StructureDefinition: DiPagRechnungspositionBehandlungsdatum
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/DiPagRechnungspositionBehandlungsdatum
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: draft
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: DiPagRechnungspositionGOAngaben
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsposition-go-angaben
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: draft
+Kardinalitäten (Diff):
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.extension: 0..1
+  Extension.extension.extension: 0..1
+  Extension.extension.extension.extension: None..0
+  Extension.extension.extension: 0..1
+  Extension.extension.extension.extension: None..0
+  Extension.extension.value[x]: None..0
+  Extension.extension: 0..1
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.value[x]: None..0
+
+---
+
+### StructureDefinition: DiPagRechnungspositionType
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsposition-type
+Beschreibung: In dieser Extension wird der Typ einer Rechnungsposition im Kontext der Digitalen Patientenrechnung abgebildet.
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: DiPagRechnungspositionZusatz
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/DiPagRechnungspositionZusatz
+Beschreibung: In dieser Extension wird der Zusatz zu einer Rechnungsposition im Kontext der Digitalen Patientenrechnung abgebildet.
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: draft
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: DiPagRechnungsprozedur
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-rechnungsprozedur
+Basis: http://hl7.org/fhir/StructureDefinition/Procedure | Kind: resource | Status: active
+Must-Support (12): Procedure.status, Procedure.code, Procedure.code.coding, Procedure.code.coding, Procedure.code.coding.system, Procedure.code.coding.code, Procedure.code.coding.display, Procedure.subject, Procedure.subject.reference, Procedure.performed[x], Procedure.performed[x], Procedure.performed[x]
+Kardinalitäten (Diff):
+  Procedure.code.coding: 0..1
+  Procedure.subject.reference: 1..None
+  Procedure.performed[x]: 0..1
+  Procedure.performed[x]: 0..1
+
+---
+
+### StructureDefinition: DiPagTaskRequestedPerformer
+Canonical: http://hl7.org/fhir/5.0/StructureDefinition/extension-Task.requestedPerformer
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Must-Support (3): Extension.value[x], Extension.value[x].reference, Extension.value[x].identifier
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+  Extension.value[x]: 1..None
+  Extension.value[x].reference: 1..None
+  Extension.value[x].identifier: 1..None
+
+---
+
+### StructureDefinition: DiPagTeilsumme
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/DiPagTeilsumme
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: draft
+Kardinalitäten (Diff):
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.extension: 0..1
+  Extension.extension.extension: None..0
+  Extension.value[x]: None..0
+
+---
+
+### StructureDefinition: DiPagTokenStornierteRechnung
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/DiPagTokenStornierteRechnung
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: draft
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: DiPagWegegeldReiseentschaedigung
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-wegegeld-reiseentschaedigung
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: draft
+Kardinalitäten (Diff):
+  Extension.extension: 0..1
+  Extension.extension.extension: 0..1
+  Extension.extension.extension.extension: None..0
+  Extension.extension.extension: 0..1
+  Extension.extension.extension.extension: None..0
+  Extension.extension.value[x]: None..0
+  Extension.extension: 0..1
+  Extension.extension.extension: 0..1
+  Extension.extension.extension.extension: None..0
+  Extension.extension.extension: 0..1
+  Extension.extension.extension.extension: None..0
+  Extension.extension.extension: 0..1
+  Extension.extension.extension.extension: None..0
+  Extension.extension.extension: 0..1
+  Extension.extension.extension.extension: None..0
+  Extension.extension.value[x]: None..0
+  Extension.value[x]: None..0
+
+---
+
+### StructureDefinition: DiPagZahlungsziel
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-zahlungsziel
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: DiPagZahnRegion
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/dipag-zahnregion
+Beschreibung: In dieser Extension wird die Angabe der Zahn/Region an einer Rechnungsposition der Digitalen Patientenrechnung abgebildet.
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: draft
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: DiPagZusatzinformationZurAbrechnungsart
+Canonical: https://gematik.de/fhir/dipag/StructureDefinition/DiPagZusatzinformationZurAbrechnungsart
+Beschreibung: Die Abrechnung nach §13 kann ergänzend zu den grundsätzlichen Ausrichtungen der Abrechnung aufgeführt werden. Diese Extension erlaubt es, die Ausrichtung der Rechnung entsprechend zu flaggen.
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### StructureDefinition: ExtensionAbrechnungsDiagnoseProzedur
+Canonical: https://gematik.de/fhir/erg/StructureDefinition/ExtensionAbrechnungsDiagnoseProzedur
+Beschreibung: Diese Extension erlaubt es einer Invoice Diagnosen oder Prozeduren, incl. Qualifier wie bspw: "Primär-DRG" zuzuordnen. Dies ermöglicht unter anderem das Zuordnen von Haupt- und Nebendiagnosen zu einem Account zum Zweck der DRG Erstellung.
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Kardinalitäten (Diff):
+  Extension.extension: 2..None
+  Extension.extension: 1..1
+  Extension.extension.extension: None..0
+  Extension.extension: 1..*
+  Extension.extension.extension: None..0
+  Extension.value[x]: None..0
+
+---
+
+### StructureDefinition: InvoicePeriod
+Canonical: http://hl7.org/fhir/5.0/StructureDefinition/extension-Invoice.period[x]
+Basis: http://hl7.org/fhir/StructureDefinition/Extension | Kind: complex-type | Status: active
+Kardinalitäten (Diff):
+  Extension.extension: None..0
+
+---
+
+### ValueSet: DiPagAbrechnungsDiagnoseUseVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-abrechnungs-diagnose-use-vs
+
+---
+
+### ValueSet: DiPagAuditEventAgentTypeVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-audit-event-agent-type-vs
+Codes (http://terminology.hl7.org/CodeSystem/extra-security-role-type): humanuser: human user | dataprocessor: data processor
+
+---
+
+### ValueSet: DiPagAuditEventSubTypeVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-audit-event-sub-type-vs
+
+---
+
+### ValueSet: DiPagAuditEventTypeVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-audit-event-type-vs
+Codes (http://dicom.nema.org/resources/ontology/DCM): 110100: Application Activity
+Codes (http://terminology.hl7.org/CodeSystem/audit-event-type): rest: RESTful Operation
+
+---
+
+### ValueSet: DiPagRechnungspositionTypeVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-chargeitem-type-VS
+
+---
+
+### ValueSet: DiPagDokumentArtDerArchivierungVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-dokument-artderarchivierung-vs
+Beschreibung: ValueSet für die Differenzierung von verschiedenen Arten von Markierungen eines Dokumentes
+
+---
+
+### ValueSet: DiPagParticipantRoleVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-participant-role-VS
+Beschreibung: Diese Codes enthalten Teilnehmer Rollen der Digitalen Patientenrechnung
+
+---
+
+### ValueSet: DiPagRechnungAbrechnungsartVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnung-abrechnungsart-vs
+Beschreibung: ValueSet zur Klassifizierung von Abrechnungsarten
+
+---
+
+### ValueSet: DiPagRechnungBehandlungsartVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnung-behandlungsart-vs
+Beschreibung: ValueSet zur Klassifizierung von Behandlungsarten
+Codes (http://terminology.hl7.org/CodeSystem/v3-ActCode): AMB: 
+
+---
+
+### ValueSet: DiPagRechnungMarkierungVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnung-markierung-vs
+Beschreibung: ValueSet für die Differenzierung von verschiedenen Arten von Markierungen eines Dokumentes
+
+---
+
+### ValueSet: DiPagRechnungsartVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnungsart-vs
+Beschreibung: ValueSet zur Klassifizierung von Rechnungsarten
+
+---
+
+### ValueSet: DiPagRechnungspositionFaktorGruendeVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnungsposition-faktor-gruende-auspraegungen-VS
+
+---
+
+### ValueSet: DiPagRechnungspositionZusatzVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnungsposition-zusatz-VS
+
+---
+
+### ValueSet: DiPagRechnungsstatusVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnungsstatus-vs
+
+---
+
+### ValueSet: DiPagRechnungSubmitModusVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-rechnung-submit-modus-vs
+Beschreibung: ValueSet für die Differenzierung von der Verarbeitungsmodi für $erchnung-submit
+
+---
+
+### ValueSet: DiPagRestrictedMimeTypesInBinaryVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-restricted-mime-types-in-binary-vs
+Codes (urn:ietf:bcp:13): application/fhir+json:  | application/pdf: 
+
+---
+
+### ValueSet: DiPagSonstigesDokumentTypeVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-sonstigesdokument-type-vs
+Beschreibung: ValueSet zur Klassifizierung von weiteren Dokumenten
+
+---
+
+### ValueSet: DiPagTotalPriceComponentDeductionTypeVS
+Canonical: https://gematik.de/fhir/dipag/ValueSet/dipag-total-price-component-deduction-type-vs
+Codes (https://gematik.de/fhir/dipag/CodeSystem/dipag-total-price-component-type-cs): FestzuschussKasse: Festzuschuss Kasse | VorleistungKst: Vorleistungen anderer Kostenträger
+
+---
+
+### ValueSet: DiPagVerkehrsmittel
+Canonical: https://gematik.de/fhir/dipag/ValueSet/DiPagVerkehrsmittel
+Beschreibung: Dieses ValueSet bietet eine Auswahl an Verkehrsmitteln, die im Rahmen einer Reisekostenentschädigung ausgewählt werden können.
+Codes (http://snomed.info/sct): 46160005: Motor vehicle | 52387005: Taxi | 716367000: Transportation by public transport | 46274009: Jet airplane
